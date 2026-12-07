@@ -1,4 +1,4 @@
-# LESEWERK 0.4.0 – experimentelle Android-App
+# LESEWERK 0.5.0 – experimentelle Android-App
 
 LESEWERK liest PDF-, EPUB- und TXT-Dateien offline vor. Internet wird nur für Downloads benötigt, wenn eine Offline-Stimme ausgewählt ist.
 
@@ -17,3 +17,9 @@ Experimentelle Vorabversion. Der Hörbuchmodus ist noch keine KI-Regie. Kontexta
 ## Lizenz
 
 Die öffentliche Veröffentlichung steht bis zur abschließenden Lizenzprüfung der eingebundenen Komponenten und Modelle aus.
+
+## Experimentelle Hörbuchstimmen
+
+Kokoro Martin kann direkt in der Modellverwaltung heruntergeladen werden. Die deutsche Aussprache kann bei einzelnen Lauten noch fehlerhaft sein. Pocket TTS lässt sich über den Einrichtungsdialog als separate Offline-Engine installieren und auswählen; die Modell-ZIPs werden in Pocket TTS importiert. Das größere 24L-Modell ist experimentell und kann erheblich mehr Arbeitsspeicher benötigen. Die App enthält noch keine KI-Regie.
+
+Modellquellen: [Kokoro Martin](https://huggingface.co/miro-dietiker/kokoro-de-martin) (Apache-2.0 laut Modellkarte), [Pocket TTS Android](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine) (separate Engine und Modelllizenzen).

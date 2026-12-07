@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 android { namespace 'de.lesewerk.reader'; compileSdk 35
- defaultConfig { applicationId 'de.lesewerk.reader'; minSdk 26; targetSdk 34; versionCode 5; versionName '0.4.0' }
+ defaultConfig { applicationId 'de.lesewerk.reader'; minSdk 26; targetSdk 34; versionCode 6; versionName '0.5.0' }
  signingConfigs { if (System.getenv('LESEWERK_KEYSTORE')) { stable { storeFile file(System.getenv('LESEWERK_KEYSTORE')); storePassword System.getenv('LESEWERK_KEY_PASSWORD'); keyAlias 'lesewerk'; keyPassword System.getenv('LESEWERK_KEY_PASSWORD') } } }
  buildTypes { release { if (System.getenv('LESEWERK_KEYSTORE')) signingConfig signingConfigs.stable } }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
