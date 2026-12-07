@@ -1,0 +1,9 @@
+# Datenschutz
+
+LESEWERK verarbeitet importierte Dokumente und die integrierte Sprachsynthese lokal auf dem Android-Gerät. Lesepositionen, Einstellungen und Modelle werden im App-Speicher abgelegt. Es ist kein LESEWERK-Konto erforderlich; der vorliegende Quellcode enthält keine eigene Analyse- oder Werbeplattform.
+
+Beim Modell-Download werden GitHub bzw. Hugging Face kontaktiert, bei der Update-Suche GitHub. Diese Dienste erhalten die üblichen Verbindungsdaten (z. B. IP-Adresse). Beim Öffnen externer Links gelten die Datenschutzregeln des jeweiligen Anbieters. Externe Android-TTS-Engines erhalten den vorzulesenden Text und können ihn je nach Engine auch online verarbeiten. Für rein lokale Verarbeitung eine integrierte Stimme auswählen.
+
+Modelle können in der Modellverwaltung gelöscht werden. Die Android-Funktion zum Löschen der App-Daten entfernt auch lokale Einstellungen und Lesepositionen. Originaldateien außerhalb der App bleiben davon unberührt.
+
+Diese Beschreibung ist auf den aktuellen Prototyp bezogen; keine abschließende rechtliche Datenschutzerklärung.

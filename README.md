@@ -1,25 +1,46 @@
-# LESEWERK 0.5.0 – experimentelle Android-App
+# LESEWERK
 
-LESEWERK liest PDF-, EPUB- und TXT-Dateien offline vor. Internet wird nur für Downloads benötigt, wenn eine Offline-Stimme ausgewählt ist.
+**Offline-KI-Vorlese-App für Android · 0.5.1 (experimentelle Beta)**
+
+LESEWERK verwandelt Bücher und Dokumente in gesprochene Lesungen. Das Ziel ist eine natürliche Hörbuchstimme, ohne Cloud-Dienst oder Abonnement.
+
+## Funktionen
+
+- PDF mit Textschicht, DRM-freies EPUB und TXT öffnen.
+- Lokale neuronale Stimmen herunterladen, auswählen und offline verwenden.
+- Alternativ eine installierte Android-Text-in-Sprache-Engine nutzen.
+- Stimmen mit einer Hörprobe vergleichen, Tempo einstellen und Leseposition speichern.
+- Experimenteller Hörbuchmodus mit zusätzlichen Absatzpausen.
+- Software-Updates aus öffentlichen GitHub-Releases herunterladen.
 
 ## Installation
 
-Lade `Lesewerk.apk` aus den GitHub Releases herunter und öffne die Datei auf Android (ab Android 8). Android kann eine Freigabe zur Installation aus dieser Quelle verlangen.
+Voraussetzung: Android 8 oder neuer. Lade `Lesewerk.apk` aus den [Releases](https://github.com/MoorPoor/Lesewerk/releases) herunter, sobald ein öffentliches Release verfügbar ist. Öffne die APK und bestätige gegebenenfalls die Installation aus dieser Quelle. Für Updates muss die Signatur mit der installierten App übereinstimmen.
 
-## Verwendung
+## Ein Buch hören
 
-Öffne ein Dokument. Unter dem Zahnrad findest du die Einstellungen: Wähle eine lokale KI-Stimme oder Android TTS, lade bei Bedarf ein KI-Modell herunter und wähle eine installierte Stimme. Mit der Hörprobe kannst du Stimmen vergleichen. Der Hörbuchmodus ergänzt Pausen zwischen Textabschnitten; das Tempo lässt sich einstellen. Die Leseposition wird gespeichert. Unter Software-Update kannst du nach neuen Versionen suchen.
+1. Öffne ein Dokument in LESEWERK.
+2. Öffne über das Zahnrad die Einstellungen und wähle lokale KI oder Android-TTS.
+3. Lade bei lokaler KI eine Stimme über die Modellverwaltung herunter und wähle sie aus.
+4. Nutze die Hörprobe und passe das Tempo an. Starte die Wiedergabe.
 
-## Entwicklungsstand
+Die lokalen Modelle benötigen Speicherplatz und je nach Smartphone unterschiedlich viel Rechenleistung. Nach dem Download ist für diese Stimmen kein Internet erforderlich.
 
-Experimentelle Vorabversion. Der Hörbuchmodus ist noch keine KI-Regie. Kontextabhängige Emotionen, Charakterstimmen und Geräusche sind noch nicht verfügbar. Gescannte PDFs ohne Textschicht benötigen zuvor OCR. Die aktuelle Version ist noch nicht auf Android verifiziert.
+## Stimmen
 
-## Lizenz
+| Stimme | Beschreibung |
+| --- | --- |
+| Thorsten Low / High | Deutsche männliche Piper-Stimmen, kompakt bzw. höher aufgelöst |
+| Kerstin Low | Deutsche weibliche Piper-Stimme |
+| Kokoro Martin | Experimentelle deutsche Stimme; Aussprachefehler möglich |
+| Pocket TTS | Optional über eine separat installierte Android-Engine |
 
-Die öffentliche Veröffentlichung steht bis zur abschließenden Lizenzprüfung der eingebundenen Komponenten und Modelle aus.
+## Datenschutz und Grenzen
 
-## Experimentelle Hörbuchstimmen
+Die integrierte Sprachsynthese verarbeitet Text auf dem Gerät. Internet wird für Modell- und Softwaredownloads benötigt. Externe Android-TTS-Engines können eigene Datenschutzregeln haben. Siehe [Datenschutz](PRIVACY.md).
 
-Kokoro Martin kann direkt in der Modellverwaltung heruntergeladen werden. Die deutsche Aussprache kann bei einzelnen Lauten noch fehlerhaft sein. Pocket TTS lässt sich über den Einrichtungsdialog als separate Offline-Engine installieren und auswählen; die Modell-ZIPs werden in Pocket TTS importiert. Das größere 24L-Modell ist experimentell und kann erheblich mehr Arbeitsspeicher benötigen. Die App enthält noch keine KI-Regie.
+LESEWERK befindet sich in Entwicklung. Gescannte PDFs benötigen eine Textschicht (OCR ist nicht integriert). Kontextabhängige Emotionen, Charakterstimmen und Geräuschkulissen sind noch Zukunftsziele. Hintergrundwiedergabe ist noch nicht zuverlässig gewährleistet.
 
-Modellquellen: [Kokoro Martin](https://huggingface.co/miro-dietiker/kokoro-de-martin) (Apache-2.0 laut Modellkarte), [Pocket TTS Android](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine) (separate Engine und Modelllizenzen).
+## Lizenz und Feedback
+
+Der eigene LESEWERK-Quellcode steht unter [GNU GPL v3](LICENSE). Bibliotheken und Modelle haben eigene Lizenzbedingungen: [Bibliotheken](THIRD_PARTY_LICENSES.md), [Modelle](MODEL_LICENSES.md). Fehler und Ideen können über [GitHub Issues](https://github.com/MoorPoor/Lesewerk/issues) gemeldet werden. [Versionsverlauf](CHANGELOG.md).
