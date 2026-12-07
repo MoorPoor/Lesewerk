@@ -1,6 +1,6 @@
-# LESEWERK 0.3.1 – experimentelle Android-App
+# LESEWERK 0.4.0 – experimentelle Android-App
 
-LESEWERK liest PDF-, EPUB- und TXT-Dateien mit lokal installierten Stimmen vor. Die Sprachsynthese erfolgt offline; für Modell- und Softwaredownloads ist Internet erforderlich.
+LESEWERK liest PDF-, EPUB- und TXT-Dateien offline vor. Internet wird nur für Downloads benötigt, wenn eine Offline-Stimme ausgewählt ist.
 
 ## Installation
 
@@ -8,11 +8,11 @@ Lade `Lesewerk.apk` aus den GitHub Releases herunter und öffne die Datei auf An
 
 ## Verwendung
 
-Öffne ein Dokument, wähle unter KI / Stimme ein Sprachmodell, lade es herunter und aktiviere es. Starte die Wiedergabe. Die Leseposition wird gespeichert. Unter Software-Update kannst du nach neuen Versionen suchen.
+Öffne ein Dokument. Unter dem Zahnrad findest du die Einstellungen: Wähle eine lokale KI-Stimme oder Android TTS, lade bei Bedarf ein KI-Modell herunter und wähle eine installierte Stimme. Mit der Hörprobe kannst du Stimmen vergleichen. Der Hörbuchmodus ergänzt Pausen zwischen Textabschnitten; das Tempo lässt sich einstellen. Die Leseposition wird gespeichert. Unter Software-Update kannst du nach neuen Versionen suchen.
 
 ## Entwicklungsstand
 
-Experimentelle Vorabversion. Kontextabhängige Dramaturgie und Hörspielgeräusche sind noch nicht verfügbar. Gescannte PDFs ohne Textschicht benötigen zuvor OCR. Die aktuelle Version ist noch nicht auf Android verifiziert.
+Experimentelle Vorabversion. Der Hörbuchmodus ist noch keine KI-Regie. Kontextabhängige Emotionen, Charakterstimmen und Geräusche sind noch nicht verfügbar. Gescannte PDFs ohne Textschicht benötigen zuvor OCR. Die aktuelle Version ist noch nicht auf Android verifiziert.
 
 ## Lizenz
 
