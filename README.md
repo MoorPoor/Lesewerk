@@ -1,22 +1,28 @@
-# LESEWERK 0.1.0 – Android-Entwicklungsprototyp
+# LESEWERK 0.3.0 – Android-Entwicklungsprototyp
 
-Native Android-App (Java, Android 8+, Android SDK 35). Keine Internetberechtigung im Reader. Neuronale Synthese läuft über eine separat installierte Android-TTS-Engine, nicht über Google als Vorgabe. Ein Buch wird lokal gespeichert; zwei Abschnitte werden als temporäre WAV-Dateien vorbereitet. Pause startet den aktuellen Abschnitt neu. Beim Schließen wird die Abschnittsposition gespeichert.
+Native Android-App (Java, Android 8+, SDK 35). PDF mit Textschicht, DRM-freies EPUB und UTF-8 TXT. Ein Buch, gespeicherte Abschnittsposition, Tempo, Vorausberechnung. Deutsche Piper/VITS-Modelle über Sherpa-ONNX direkt in der App herunterladen; externe Android-TTS-Engine optional. Internet für Downloads und Updates, Lesen danach offline. Keine KI-Regie, OCR, Hintergrunddienst oder Linux-Version bisher.
 
-## Installation
-1. Auf Ubuntu Android Studio installieren, JDK 17 und Android SDK 35 bereitstellen.
-2. Diesen Ordner in Android Studio öffnen, Gradle synchronisieren. Das Projekt verwendet AGP 8.7.3 / Gradle 8.9. Alternativ mit installiertem Gradle 8.9 `gradle :app:assembleDebug` ausführen. APK: `app/build/outputs/apk/debug/app-debug.apk`.
-3. Pocket TTS Engine aus https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine installieren und gemäß deren Anleitung ein deutsches Modell importieren. Alternative: HayaiTTS https://github.com/HayaiApp/HayaiTTS mit deutscher Offline-Stimme. Nur vertrauenswürdige Releases installieren; Modelllizenzen separat prüfen.
-4. Lesewerk installieren, „Stimme“ > „Sprach-Engine auswählen“ > die installierte neuronale Engine wählen. Danach deutsche Offline-Stimme auswählen und ein Buch öffnen. Flugmodus zum Offline-Test aktivieren.
+## GitHub aktualisieren
+ZIP entpacken und alle Dateien auf der Ebene von README.md in das bestehende Repository hochladen; Commit direkt auf main. Den versteckten Workflow unbedingt separat ersetzen: .github/workflows/android.yml öffnen, Stift, Inhalt aus der neuen Datei vollständig einfügen, Commit. Der Schritt „Neural runtime“ muss vor „Build APK“ stehen. Actions > Android APK > erfolgreicher Lauf > Artifacts > Lesewerk-APK. ZIP entpacken und APK öffnen.
 
-## Umfang / Grenzen
-- PDF mit Textschicht, DRM-freies EPUB (Spine-Reihenfolge), UTF-8 TXT.
-- Ein zuletzt importiertes Buch, Abschnittsnavigation, Tempo, Fortschritt, Vorausberechnung eines Folgeabschnitts.
-- Kein OCR, DRM, vollständige Bibliothek, Hintergrunddienst/MediaSession, exakter Zeitstempel, Linux-Port, KI-Regie, Figurenstimmen oder Soundkulisse.
-- Die Engine muss Androids synthesizeToFile unterstützen und deutsche Offline-Voices melden. Tempo hängt von der Engine ab. Keine automatische Google-Fallback-Auswahl durch die App beabsichtigt.
-- Dieser Stand wurde nicht mit Android SDK gebaut oder auf einem Telefon getestet. Gradle-Wrapper und fertige APK sind nicht enthalten. Android Studio bzw. Gradle muss Abhängigkeiten herunterladen. Prüfen: Import aller drei Formate, Offline-Audio, Wechsel der Engine, Pause/Sprung, Wiederöffnung, Akkulast und Echtzeitfaktor. Kein verlässlicher Hintergrundbetrieb bei gesperrtem Bildschirm zugesichert.
+## Einmalige dauerhafte Signierung (Ubuntu)
+JDK 17 mit keytool installieren, falls noch nicht vorhanden (`sudo apt install openjdk-17-jdk`). Im Terminal:
 
-## APK mit GitHub Actions
-Alle Dateien aus diesem Ordner (inklusive .github) in das Repository übertragen. Unter Actions > Android APK den Build öffnen; nach erfolgreichem Build unter Artifacts Lesewerk-APK herunterladen und entpacken. Debug-APKs verschiedener Build-Runner können unterschiedliche Signaturen haben; dann muss die alte App vor dem Update deinstalliert werden (lokale Daten gehen verloren).
+```sh
+keytool -genkeypair -keystore "$HOME/lesewerk.p12" -storetype PKCS12 -alias lesewerk -keyalg RSA -keysize 3072 -validity 10000
+base64 -w0 "$HOME/lesewerk.p12" > "$HOME/lesewerk-key.b64"
+```
 
-## 0.2.0 – experimentelle integrierte Modelle
-Unter KI / Stimme > KI-Modelle verwalten stehen drei deutsche Piper/VITS-Modelle zur Verfügung. Download in App, danach lokale Synthese über Sherpa-ONNX. Keine separate TTS-App erforderlich. Externe Engine bleibt optional. Keine Regie-LLM-Integration in dieser Version. Build lädt die gepinnte Sherpa-AAR mit SHA256-Prüfung. Modellarchive von https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models; Modelllizenzen siehe jeweilige Upstream-Modellkarten. Native Ausführung und Build noch nicht getestet. APK-Updates aus GitHub Actions können wegen wechselnder Debug-Signatur eine Deinstallation erfordern (dabei gehen lokale Daten verloren).
+Ein starkes Passwort wählen. Keystore und Passwort sicher und separat sichern, niemals ins Repository hochladen. In GitHub unter Settings > Secrets and variables > Actions > New repository secret zwei Secrets anlegen:
+- LESEWERK_KEYSTORE_B64: vollständiger Inhalt von lesewerk-key.b64 (lokal öffnen und kopieren).
+- LESEWERK_KEY_PASSWORD: das Keystore-Passwort.
+
+Die Base64-Datei nach dem Einrichten löschen; sie ist genauso sensibel wie der Schlüssel. Schlüssel nicht wechseln. Ohne Secrets entstehen weiterhin gewöhnliche Debug-APKs, nicht zuverlässig updatefähig. Die erste stabil signierte APK erfordert möglicherweise Deinstallation der alten Version (Datenverlust); danach bleibt die Signatur gleich.
+
+## Releases und Updates
+Der eingebaute Updater nutzt öffentliche Releases von MoorPoor/Lesewerk. Für ein privates Repository funktioniert der automatische Download ohne Anmeldung nicht; nicht öffentlich schalten, wenn Quellcode privat bleiben soll. In diesem Fall vorerst APK manuell installieren (mit gleicher Signatur bleiben Daten erhalten). Keine Tokens in der App hinterlegen.
+
+Mit eingerichteten Secrets: Actions > Android APK > Run workflow > main > publish aktivieren > Run workflow. Der Workflow erstellt ein GitHub Release mit Lesewerk.apk. Jede neue Veröffentlichung benötigt eine höhere versionCode und versionName in app/build.gradle; bereits vorhandene Release-Tags werden nicht überschrieben. In der App KI / Stimme > Software-Update öffnen. Nach Download prüft die App Paketname, Versionscode und Signatur und öffnet den Android-Installer. Android verlangt ggf. Erlaubnis für unbekannte Apps und Bestätigung. Nach Erteilung der Erlaubnis Update erneut starten.
+
+## Grenzen und Tests
+Build und Android-Laufzeit nicht getestet. Modellarchive und AAR kommen von https://github.com/k2-fsa/sherpa-onnx/releases ; jeweilige Modelllizenzen beachten. AAR-Prüfsumme aus 0.2.0 übernommen, nicht erneut verifiziert. Modellverwaltung, Audio und Update mit zwei aufeinanderfolgenden stabil signierten Versionen testen. Pause beginnt den Abschnitt erneut. Kein garantierter Hintergrundbetrieb. Entwicklerstand ohne fertige APK.
