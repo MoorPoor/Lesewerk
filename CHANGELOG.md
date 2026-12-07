@@ -1,5 +1,13 @@
 # Versionsverlauf
 
+## 0.6.0
+
+- Experimentelle lokale Pocket-TTS-Stimme Jürgen (Deutsch, INT8), direkt herunterladbar.
+- Sherpa-ONNX 2.0.1; alte Piper/Kokoro-Modelle vorläufig deaktiviert, Dateien bleiben erhalten.
+- Bis zu sechs vorausberechnete Abschnitte; wählbarer Start-/Wiederanlaufpuffer und CPU-Threads.
+- Kurze Ein-/Ausblendung lokaler PCM-Daten gegen Übergangsknackser.
+- Signierung unverändert; Workflow aktualisiert.
+
 ## 0.5.1
 - Release-Build und APK-Signierung getrennt; Schlüsselprüfung und ausführliche Build-Diagnose.
 - Öffentliche README, GPL-v3-Lizenz für eigenen Quellcode, Datenschutz- und Lizenzübersichten.

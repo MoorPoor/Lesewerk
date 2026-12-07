@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Vorlese-App für Android · 0.5.1 (experimentelle Beta)**
+**Offline-KI-Vorlese-App für Android · 0.6.0 (experimentelle Beta)**
 
 LESEWERK verwandelt Bücher und Dokumente in gesprochene Lesungen. Das Ziel ist eine natürliche Hörbuchstimme, ohne Cloud-Dienst oder Abonnement.
 
@@ -10,7 +10,7 @@ LESEWERK verwandelt Bücher und Dokumente in gesprochene Lesungen. Das Ziel ist 
 - Lokale neuronale Stimmen herunterladen, auswählen und offline verwenden.
 - Alternativ eine installierte Android-Text-in-Sprache-Engine nutzen.
 - Stimmen mit einer Hörprobe vergleichen, Tempo einstellen und Leseposition speichern.
-- Experimenteller Hörbuchmodus mit zusätzlichen Absatzpausen.
+- Experimenteller Hörbuchmodus mit zusätzlichen Absatzpausen und einstellbarer Vorausberechnung (1, 3 oder 6 Abschnitte).
 - Software-Updates aus öffentlichen GitHub-Releases herunterladen.
 
 ## Installation
@@ -30,10 +30,12 @@ Die lokalen Modelle benötigen Speicherplatz und je nach Smartphone unterschiedl
 
 | Stimme | Beschreibung |
 | --- | --- |
-| Thorsten Low / High | Deutsche männliche Piper-Stimmen, kompakt bzw. höher aufgelöst |
-| Kerstin Low | Deutsche weibliche Piper-Stimme |
-| Kokoro Martin | Experimentelle deutsche Stimme; Aussprachefehler möglich |
-| Pocket TTS | Optional über eine separat installierte Android-Engine |
+| Pocket TTS · Jürgen | Deutsche INT8-Stimme, ca. 120 MB Download; direkt integriert, experimentell |
+| Android TTS | Installierte Systemstimmen, einschließlich externer Pocket-TTS-Engine |
+
+Die neue integrierte Runtime unterstützt die alten Piper-/Kokoro-Modelle in dieser Version nicht. Ihre Dateien werden beim Update nicht gelöscht. Stattdessen kannst du Pocket TTS oder Android-TTS auswählen. Für die integrierte Stimme ist keine weitere App erforderlich.
+
+Unter Einstellungen → Audiopuffer kannst du 1, 3 oder 6 fertige Abschnitte als Startpuffer einstellen. Größere Puffer verlängern den Start, können aber Rechenpausen während des Hörens reduzieren. Der temporäre Audiopuffer wird während der Wiedergabe verbraucht und beim Stoppen verworfen. Die Zahl der CPU-Threads ist einstellbar. Dauerhafte Hörbuchdateien und Export sind noch nicht verfügbar.
 
 ## Datenschutz und Grenzen
 
