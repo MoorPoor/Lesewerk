@@ -17,3 +17,6 @@ Native Android-App (Java, Android 8+, Android SDK 35). Keine Internetberechtigun
 
 ## APK mit GitHub Actions
 Alle Dateien aus diesem Ordner (inklusive .github) in das Repository übertragen. Unter Actions > Android APK den Build öffnen; nach erfolgreichem Build unter Artifacts Lesewerk-APK herunterladen und entpacken. Debug-APKs verschiedener Build-Runner können unterschiedliche Signaturen haben; dann muss die alte App vor dem Update deinstalliert werden (lokale Daten gehen verloren).
+
+## 0.2.0 – experimentelle integrierte Modelle
+Unter KI / Stimme > KI-Modelle verwalten stehen drei deutsche Piper/VITS-Modelle zur Verfügung. Download in App, danach lokale Synthese über Sherpa-ONNX. Keine separate TTS-App erforderlich. Externe Engine bleibt optional. Keine Regie-LLM-Integration in dieser Version. Build lädt die gepinnte Sherpa-AAR mit SHA256-Prüfung. Modellarchive von https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models; Modelllizenzen siehe jeweilige Upstream-Modellkarten. Native Ausführung und Build noch nicht getestet. APK-Updates aus GitHub Actions können wegen wechselnder Debug-Signatur eine Deinstallation erfordern (dabei gehen lokale Daten verloren).
