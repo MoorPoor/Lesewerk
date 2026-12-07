@@ -1,3 +1,9 @@
+## 0.6.2
+
+- Regie-Modell: neue Downloadquelle (Unsloth Qwen3 0.6B Q4_K_M), SHA-256-Prüfung.
+- Gradle-Heap auf 4 GB erhöht, maximal zwei Worker.
+- Regie-Inferenz weiterhin nicht integriert.
+
 ## 0.6.1
 
 - Vollbild-Einstellungen, eindeutige Pocket-TTS-Auswahl und verständliche Systemstimmen.

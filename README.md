@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Vorlese-App für Android · 0.6.1 (experimentelle Beta)**
+**Offline-KI-Vorlese-App für Android · 0.6.2 (experimentelle Beta)**
 
 LESEWERK verwandelt Bücher und Dokumente in gesprochene Lesungen. Das Ziel ist eine natürliche Hörbuchstimme, ohne Cloud-Dienst oder Abonnement.
 
