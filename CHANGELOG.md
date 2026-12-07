@@ -1,3 +1,9 @@
+## 0.6.4
+
+- Deutsche Zahlen, Jahreszahlen, Dezimalzahlen und numerische Datumsangaben vor der Sprachsynthese ausschreiben.
+- Optionale regelbasierte Leseregie mit einstellbarer Stärke für Pocket TTS. Qwen-Inferenz weiterhin offen.
+- Hörprobe mit Zahlen.
+
 ## 0.6.3
 
 - Pocket TTS: getrennte Satzsynthese mit einstellbaren echten Audiopausen; optionale Teilpausen bei langen Sätzen.

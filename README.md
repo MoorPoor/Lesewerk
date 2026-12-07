@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Vorlese-App für Android · 0.6.3 (experimentelle Beta)**
+**Offline-KI-Vorlese-App für Android · 0.6.4 (experimentelle Beta)**
 
 LESEWERK verwandelt Bücher und Dokumente in gesprochene Lesungen. Das Ziel ist eine natürliche Hörbuchstimme, ohne Cloud-Dienst oder Abonnement.
 
@@ -49,4 +49,4 @@ Der eigene LESEWERK-Quellcode steht unter [GNU GPL v3](LICENSE). Bibliotheken un
 
 ## Experimentelle Regie und Updates
 
-Unter Einstellungen → Regie lässt sich Qwen3 0.6B als GGUF-Modell herunterladen und löschen. Es wird noch nicht zur Textanalyse verwendet. Der Download ist optional. Unter Software kann eine bereits heruntergeladene, neuere APK mit identischer Signatur ausgewählt und installiert werden. Online-Updates benötigen ein öffentliches GitHub-Release mit `Lesewerk.apk`.
+Unter Einstellungen → Regie lässt sich Qwen3 0.6B als GGUF-Modell herunterladen und löschen. Es wird noch nicht zur Textanalyse verwendet. Die optionale regelbasierte Regie (0–100 %) passt bei integriertem Pocket TTS Tempo und Pausen anhand einfacher Textmerkmale an. Zahlen werden vor der Synthese in deutsche Wörter umgewandelt; Jahreszahlen werden heuristisch erkannt. Der angezeigte Buchtext bleibt unverändert. Der Download ist optional. Unter Software kann eine bereits heruntergeladene, neuere APK mit identischer Signatur ausgewählt und installiert werden. Online-Updates benötigen ein öffentliches GitHub-Release mit `Lesewerk.apk`.
