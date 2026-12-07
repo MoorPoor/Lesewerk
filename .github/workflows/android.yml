@@ -37,6 +37,9 @@ jobs:
           if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ] || [ ! -d "$ANDROID_HOME/build-tools/35.0.0" ]; then
             "$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)" --install "platforms;android-35" "build-tools;35.0.0"
           fi
+      - name: Native build tools
+        run: |
+          "$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)" --install "ndk;27.2.12479018" "cmake;3.22.1"
       - name: Neural runtime
         run: |
           mkdir -p app/libs
