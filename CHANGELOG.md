@@ -1,3 +1,9 @@
+## 0.6.1
+
+- Vollbild-Einstellungen, eindeutige Pocket-TTS-Auswahl und verständliche Systemstimmen.
+- Optionaler Regie-Modell-Download (noch keine Inferenz).
+- Signaturgeprüfter APK-Dateiimport für Updates.
+
 # Versionsverlauf
 
 ## 0.6.0

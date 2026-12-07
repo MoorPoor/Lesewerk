@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Vorlese-App für Android · 0.6.0 (experimentelle Beta)**
+**Offline-KI-Vorlese-App für Android · 0.6.1 (experimentelle Beta)**
 
 LESEWERK verwandelt Bücher und Dokumente in gesprochene Lesungen. Das Ziel ist eine natürliche Hörbuchstimme, ohne Cloud-Dienst oder Abonnement.
 
@@ -20,8 +20,8 @@ Voraussetzung: Android 8 oder neuer. Lade `Lesewerk.apk` aus den [Releases](http
 ## Ein Buch hören
 
 1. Öffne ein Dokument in LESEWERK.
-2. Öffne über das Zahnrad die Einstellungen und wähle lokale KI oder Android-TTS.
-3. Lade bei lokaler KI eine Stimme über die Modellverwaltung herunter und wähle sie aus.
+2. Öffne über das Zahnrad die Einstellungen und wähle Pocket TTS oder Android-TTS.
+3. Lade bei Pocket TTS die Stimme direkt in den Einstellungen herunter und wähle sie aus.
 4. Nutze die Hörprobe und passe das Tempo an. Starte die Wiedergabe.
 
 Die lokalen Modelle benötigen Speicherplatz und je nach Smartphone unterschiedlich viel Rechenleistung. Nach dem Download ist für diese Stimmen kein Internet erforderlich.
@@ -46,3 +46,7 @@ LESEWERK befindet sich in Entwicklung. Gescannte PDFs benötigen eine Textschich
 ## Lizenz und Feedback
 
 Der eigene LESEWERK-Quellcode steht unter [GNU GPL v3](LICENSE). Bibliotheken und Modelle haben eigene Lizenzbedingungen: [Bibliotheken](THIRD_PARTY_LICENSES.md), [Modelle](MODEL_LICENSES.md). Fehler und Ideen können über [GitHub Issues](https://github.com/MoorPoor/Lesewerk/issues) gemeldet werden. [Versionsverlauf](CHANGELOG.md).
+
+## Experimentelle Regie und Updates
+
+Unter Einstellungen → Regie lässt sich Qwen3 0.6B als GGUF-Modell herunterladen und löschen. Es wird noch nicht zur Textanalyse verwendet. Der Download ist optional. Unter Software kann eine bereits heruntergeladene, neuere APK mit identischer Signatur ausgewählt und installiert werden. Online-Updates benötigen ein öffentliches GitHub-Release mit `Lesewerk.apk`.

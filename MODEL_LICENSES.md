@@ -18,3 +18,7 @@ CC0-Lizenzen von Trainingsdaten sind nicht automatisch Lizenzen der daraus train
 - Referenzstimme Jürgen: Kyutai, de-DE-juergen.mp3, laut Export-Modellkarte CC BY 4.0.
 - Lizenztext: https://creativecommons.org/licenses/by/4.0/
 - Modellkarte enthält zusätzliche Nutzungsbedingungen; diese und die Herkunft der Referenzaufnahme sind vor öffentlicher Freigabe zu prüfen. Das Archiv wird nicht in der APK verteilt. Die älteren Piper/Kokoro-Modelle sind in 0.6.0 deaktiviert.
+
+## Regie-Modell (0.6.1)
+
+Qwen3-0.6B Q4_K_M, quantisiert durch TensorBlock: https://huggingface.co/tensorblock/Qwen_Qwen3-0.6B-GGUF ; Original: https://huggingface.co/Qwen/Qwen3-0.6B . Apache-2.0 laut Modellkarte; separat geladen, keine Inferenz integriert.
