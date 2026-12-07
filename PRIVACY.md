@@ -7,3 +7,5 @@ Beim Modell-Download werden GitHub bzw. Hugging Face kontaktiert, bei der Update
 Modelle können in der Modellverwaltung gelöscht werden. Die Android-Funktion zum Löschen der App-Daten entfernt auch lokale Einstellungen und Lesepositionen. Originaldateien außerhalb der App bleiben davon unberührt.
 
 Diese Beschreibung ist auf den aktuellen Prototyp bezogen; keine abschließende rechtliche Datenschutzerklärung.
+
+Die Bibliothek speichert extrahierten Buchtext, Titel, Abschnittsposition und manuelle Lesezeichen lokal im privaten App-Speicher. Qwen analysiert Text lokal; eine Cloud-Anfrage ist dafür nicht vorgesehen.

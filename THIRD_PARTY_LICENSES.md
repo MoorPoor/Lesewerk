@@ -13,3 +13,7 @@ Diese Übersicht dokumentiert direkte Abhängigkeiten; sie ist noch kein vollst�
 Sherpa weist selbst auf GPL-Lizenzkonflikte mit eSpeak NG hin: https://github.com/k2-fsa/sherpa-onnx/issues/3731 . Vor öffentlicher APK-Verteilung müssen exakte native und transitive Abhängigkeiten, Lizenztexte, Urheberhinweise sowie vollständiger korrespondierender Quellcode einschließlich Build-Skripten für GPL-Komponenten ermittelt und bereitgestellt werden. Die GPL-Datei des eigenen Projekts allein genügt nicht. Externe Pocket-TTS-Engine wird nicht mit der APK ausgeliefert.
 
 Die neue 2.0.1-Kotlin-API markiert dataDir als ignoriert; das frühere eSpeak-Backend ist nicht mehr vorgesehen. Das tatsächliche native AAR-Lizenzinventar muss dennoch überprüft werden. Frühere Releases bleiben gesondert prüfpflichtig.
+
+## llama.cpp
+
+Native experimentelle Regie: [llama.cpp b6000](https://github.com/ggml-org/llama.cpp/tree/b6000), MIT-Lizenz ([Lizenztext](https://github.com/ggml-org/llama.cpp/blob/b6000/LICENSE)). Die Lizenz- und Quellcodepflichten des vollständigen APK-Builds bleiben vor öffentlicher Verteilung zu prüfen.

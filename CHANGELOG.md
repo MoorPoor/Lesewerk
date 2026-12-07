@@ -1,3 +1,10 @@
+## 0.6.6
+
+- Experimentelle lokale Qwen-Regie via llama.cpp (ARM64), Kontextklassifikation für Tempo und Pausen.
+- Audiovorausberechnung bis zu zwölf Abschnitten.
+- Bibliothek, automatische Position pro Buch und manuelle Lesezeichen.
+- Native Build-Werkzeuge im Workflow; Android-Build noch nicht getestet.
+
 ## 0.6.5
 
 - EPUB: Android-kompatibler XML-Pull-Parser, Kapitelpfade mit Leerzeichen und URL-Kodierung.
