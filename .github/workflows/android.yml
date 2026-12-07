@@ -1,9 +1,17 @@
+
+    
+  
 name: Android APK
 on:
   push:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Signierte APK als Release veröffentlichen"
+        type: boolean
+        default: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -27,9 +35,32 @@ jobs:
           curl -fL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.40/sherpa-onnx-1.12.40.aar -o app/libs/sherpa-onnx-1.12.40.aar
           echo 'a7699d6a2e638a38791b2459cb0099c7577e6e5fca6b8ae916742c872a618b82  app/libs/sherpa-onnx-1.12.40.aar' | sha256sum -c -
       - name: Build APK
-        run: gradle --no-daemon :app:assembleDebug
+        env:
+          KEY_B64: ${{ secrets.LESEWERK_KEYSTORE_B64 }}
+          LESEWERK_KEY_PASSWORD: ${{ secrets.LESEWERK_KEY_PASSWORD }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          if [ -n "$KEY_B64" ] && [ -n "$LESEWERK_KEY_PASSWORD" ]; then
+            export LESEWERK_KEYSTORE="$RUNNER_TEMP/lesewerk.p12"
+            printf '%s' "$KEY_B64" | base64 -d > "$LESEWERK_KEYSTORE"
+            trap 'rm -f "$LESEWERK_KEYSTORE"' EXIT
+          else
+            echo 'Signing secrets fehlen'; exit 1
+          fi
+          gradle --no-daemon :app:assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk Lesewerk.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs Lesewerk.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Lesewerk-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Lesewerk.apk
           if-no-files-found: error
+      - name: Publish signed release
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)
+          test -n "$VERSION"
+          gh release create "v$VERSION" Lesewerk.apk --target "$GITHUB_SHA" --title "LESEWERK $VERSION" --notes-file CHANGELOG.md
+
