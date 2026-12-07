@@ -1,3 +1,8 @@
+## 0.6.5
+
+- EPUB: Android-kompatibler XML-Pull-Parser, Kapitelpfade mit Leerzeichen und URL-Kodierung.
+- Sichtbarer Fehlerdialog bei fehlgeschlagenem Dateiimport.
+
 ## 0.6.4
 
 - Deutsche Zahlen, Jahreszahlen, Dezimalzahlen und numerische Datumsangaben vor der Sprachsynthese ausschreiben.
