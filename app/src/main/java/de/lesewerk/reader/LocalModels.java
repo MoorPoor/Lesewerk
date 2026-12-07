@@ -28,14 +28,18 @@ final class LocalModels {
  static File findModel(File d,String id){if(valid(d,id))return d;File[] fs=d.listFiles();if(fs!=null)for(File f:fs)if(f.isDirectory()){File hit=findModel(f,id);if(hit!=null)return hit;}return null;}
  private float[] reference; private int referenceRate; private int threads=4,activeThreads=0;
  void setThreads(int n){threads=n;}
- void synthesize(String id,String text,float rate,File out)throws Exception{
+ void synthesize(String id,String text,float rate,File out,int sentence,int clause)throws Exception{
   if(!installed(id))throw new IOException("Modell fehlt");
   if(!id.equals(active)||tts==null||threads!=activeThreads){release();File d=dir(id);OfflineTtsPocketModelConfig p=new OfflineTtsPocketModelConfig();
   p.setLmMain(new File(d,"lm_main.int8.onnx").getPath());p.setLmFlow(new File(d,"lm_flow.int8.onnx").getPath());p.setEncoder(new File(d,"encoder.onnx").getPath());p.setDecoder(new File(d,"decoder.onnx").getPath());p.setTextConditioner(new File(d,"text_conditioner.onnx").getPath());p.setVocabJson(new File(d,"vocab.json").getPath());p.setTokenScoresJson(new File(d,"token_scores.json").getPath());
   WavReference w=WavReference.read(new File(d,"voices/juergen.wav"));reference=w.samples;referenceRate=w.rate;
   OfflineTtsModelConfig m=new OfflineTtsModelConfig();m.setPocket(p);m.setNumThreads(threads);OfflineTtsConfig cfg=new OfflineTtsConfig();cfg.setModel(m);tts=new OfflineTts(null,cfg);active=id;activeThreads=threads;}
   GenerationConfig g=new GenerationConfig();g.setReferenceAudio(reference);g.setReferenceSampleRate(referenceRate);g.setSpeed(rate);g.setNumSteps(5);
-  GeneratedAudio audio=tts.generateWithConfig(text,g);float[] samples=audio.getSamples();if(samples.length==0)throw new IOException("Leere Audioausgabe");int fade=Math.min(audio.getSampleRate()/100,samples.length/2);for(int i=0;i<fade;i++){float gain=(float)i/Math.max(1,fade);samples[i]*=gain;samples[samples.length-1-i]*=gain;}if(!audio.save(out.getAbsolutePath()))throw new IOException("WAV konnte nicht gespeichert werden");
+  java.util.List<SpeechPacing.Part> parts=SpeechPacing.parts(text,sentence,clause);
+  if(parts.isEmpty())throw new IOException("Leerer Text");
+  SpeechPacing.Wav wav=null;
+  try {for(int i=0;i<parts.size();i++){SpeechPacing.Part part=parts.get(i);GeneratedAudio audio=tts.generateWithConfig(part.text,g);float[] samples=audio.getSamples();if(samples.length==0)throw new IOException("Leere Audioausgabe");if(wav==null)wav=new SpeechPacing.Wav(out,audio.getSampleRate());if(wav.rate!=audio.getSampleRate())throw new IOException("Abweichende Abtastrate");wav.samples(samples);if(i+1<parts.size())wav.silence(part.pause);}}finally{if(wav!=null)wav.close();}
+
  }
  void release(){if(tts!=null){tts.release();tts=null;}active="";}
  void delete(String id){if(id.equals(active))release();erase(dir(id));}

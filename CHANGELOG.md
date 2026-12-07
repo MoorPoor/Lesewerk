@@ -1,3 +1,9 @@
+## 0.6.3
+
+- Pocket TTS: getrennte Satzsynthese mit einstellbaren echten Audiopausen; optionale Teilpausen bei langen Sätzen.
+- Einstellbare Abschnittspause und Stimmenlautstärke, Hörprobe und Reset.
+- Lesepositionen und Signierung unverändert; Regie-Inferenz noch offen.
+
 ## 0.6.2
 
 - Regie-Modell: neue Downloadquelle (Unsloth Qwen3 0.6B Q4_K_M), SHA-256-Prüfung.

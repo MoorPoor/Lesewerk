@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Vorlese-App für Android · 0.6.2 (experimentelle Beta)**
+**Offline-KI-Vorlese-App für Android · 0.6.3 (experimentelle Beta)**
 
 LESEWERK verwandelt Bücher und Dokumente in gesprochene Lesungen. Das Ziel ist eine natürliche Hörbuchstimme, ohne Cloud-Dienst oder Abonnement.
 
@@ -10,7 +10,7 @@ LESEWERK verwandelt Bücher und Dokumente in gesprochene Lesungen. Das Ziel ist 
 - Lokale neuronale Stimmen herunterladen, auswählen und offline verwenden.
 - Alternativ eine installierte Android-Text-in-Sprache-Engine nutzen.
 - Stimmen mit einer Hörprobe vergleichen, Tempo einstellen und Leseposition speichern.
-- Experimenteller Hörbuchmodus mit zusätzlichen Absatzpausen und einstellbarer Vorausberechnung (1, 3 oder 6 Abschnitte).
+- Einstellbare Satz- und Teilpausen bei Pocket TTS, Abschnittspausen im Hörbuchmodus, Stimmenlautstärke und einstellbarer Vorausberechnung (1, 3 oder 6 Abschnitte).
 - Software-Updates aus öffentlichen GitHub-Releases herunterladen.
 
 ## Installation
