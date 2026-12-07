@@ -1,0 +1,28 @@
+package de.lesewerk.reader;
+import android.text.Html;
+import com.tom_roush.pdfbox.pdmodel.PDDocument;
+import com.tom_roush.pdfbox.text.PDFTextStripper;
+import java.io.*;
+import java.util.*;
+import java.util.zip.*;
+import java.nio.charset.StandardCharsets;
+import java.net.URI;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.*;
+final class Books {
+ static String read(InputStream in,String name) throws Exception {
+  String n=name.toLowerCase(Locale.ROOT);
+  if(n.endsWith(".pdf")){try(PDDocument doc=PDDocument.load(in)){return new PDFTextStripper().getText(doc);}}
+  if(n.endsWith(".epub")) return epub(in);
+  if(n.endsWith(".txt")) return new String(bytes(in,32*1024*1024),StandardCharsets.UTF_8);
+  throw new IOException("Bitte PDF, EPUB oder TXT auswählen.");
+ }
+ static byte[] bytes(InputStream in,int max)throws IOException { ByteArrayOutputStream o=new ByteArrayOutputStream(); byte[] b=new byte[8192]; int n; while((n=in.read(b))!=-1){if(o.size()+n>max)throw new IOException("Datei zu groß");o.write(b,0,n);}return o.toByteArray(); }
+ static Document xml(byte[] b)throws Exception {if(b==null)throw new IOException("EPUB-Struktur fehlt"); DocumentBuilderFactory f=DocumentBuilderFactory.newInstance();f.setNamespaceAware(true);f.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);f.setExpandEntityReferences(false);return f.newDocumentBuilder().parse(new ByteArrayInputStream(b));}
+ static String epub(InputStream in)throws Exception {
+  Map<String,byte[]> files=new HashMap<>(); int total=0;try(ZipInputStream z=new ZipInputStream(in)){ZipEntry e;while((e=z.getNextEntry())!=null){String n=e.getName().toLowerCase(Locale.ROOT);if(!e.isDirectory()&&(n.endsWith(".xml")||n.endsWith(".opf")||n.endsWith(".xhtml")||n.endsWith(".html")||n.endsWith(".htm"))){byte[] b=bytes(z,16*1024*1024);total+=b.length;if(total>64*1024*1024)throw new IOException("EPUB zu groß");files.put(e.getName(),b);}z.closeEntry();}}
+  NodeList roots=xml(files.get("META-INF/container.xml")).getElementsByTagNameNS("*","rootfile");if(roots.getLength()==0)throw new IOException("Kein EPUB-Inhaltsverzeichnis");String opf=((Element)roots.item(0)).getAttribute("full-path");Document d=xml(files.get(opf));Map<String,String> manifest=new HashMap<>();NodeList items=d.getElementsByTagNameNS("*","item");for(int i=0;i<items.getLength();i++){Element e=(Element)items.item(i);manifest.put(e.getAttribute("id"),e.getAttribute("href"));}StringBuilder out=new StringBuilder();NodeList spine=d.getElementsByTagNameNS("*","itemref");for(int i=0;i<spine.getLength();i++){Element e=(Element)spine.item(i);if("no".equals(e.getAttribute("linear")))continue;String href=manifest.get(e.getAttribute("idref"));if(href==null)continue;String path=URI.create("file:/"+opf).resolve(href).normalize().getPath().substring(1);byte[] b=files.get(path);if(b!=null){String s=new String(b,StandardCharsets.UTF_8).replaceAll("(?is)<(script|style|head)\\b[^>]*>.*?</\\1>","");out.append(Html.fromHtml(s,Html.FROM_HTML_MODE_LEGACY)).append("\n\n");}}
+  return out.toString();
+ }
+ static ArrayList<String> split(String text){ArrayList<String> a=new ArrayList<>();String s=text.replace("\r","").replace("\u00ad","").replaceAll("[\\t ]+"," ").trim();for(String p:s.split("\\n\\s*\\n")){p=p.replaceAll("\\s+"," ").trim();while(p.length()>420){int cut=-1;for(int i=419;i>=160;i--)if(".!?;".indexOf(p.charAt(i))>=0&&Character.isWhitespace(p.charAt(i+1))){cut=i+1;break;}if(cut<0)cut=p.lastIndexOf(' ',420);if(cut<1)cut=420;if(Character.isHighSurrogate(p.charAt(cut-1)))cut--;a.add(p.substring(0,cut).trim());p=p.substring(cut).trim();}if(!p.isEmpty())a.add(p);}return a;}
+}
