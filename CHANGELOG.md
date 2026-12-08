@@ -1,3 +1,9 @@
+## 0.7.3
+- Gemeinsamer Pausenregler und einklappbare Detail- und Leistungseinstellungen.
+- Tempo der integrierten Stimme direkt bei der Wiedergabe; Regie relativ zum Grundtempo.
+- Häufige deutsche Abkürzungen ausschreiben; Audiocache-Version aktualisiert.
+- Keine Änderung am Release-Workflow.
+
 ## 0.7.2
 - Release documentation and improved collection of third-party notices.
 - ONNX Runtime package checksum and ARM64 binary comparison during CI.

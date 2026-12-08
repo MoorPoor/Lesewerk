@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Hörbuchreader für Android · 0.7.2 · experimentelle Beta**
+**Offline-KI-Hörbuchreader für Android · 0.7.3 · experimentelle Beta**
 
 LESEWERK liest Bücher und Dokumente mit lokalen neuronalen Stimmen vor. Ziel ist eine natürliche, verständliche Hörbuchlesung ohne Cloud, Konto oder Abonnement.
 
@@ -13,7 +13,7 @@ Die Releases enthalten signierte APKs, sobald die jeweilige Version zur Veröffe
 - PDF mit Textschicht, DRM-freies EPUB und TXT.
 - Deutsche Pocket-TTS-Stimme Jürgen (INT8, ca. 120 MB Download), direkt in der App installierbar; alternativ Android-TTS.
 - Eigene lokale WAV-Stimmreferenz (experimentell; nur mit Einwilligung).
-- Einstellbare Satz-, Teil- und Absatzpausen, Tempo, Lautstärke und Sprachqualität.
+- Ein gemeinsamer Pausenregler mit einklappbaren Detailreglern; Tempo, Lautstärke und Sprachqualität. Häufige deutsche Abkürzungen werden vor dem Vorlesen ausgeschrieben.
 - Experimentelle lokale Regie mit Qwen3 0.6B (optional, ca. 397 MB); regelbasierte Alternative.
 - Bibliothek, automatische Hörposition pro Buch, manuelle Lesezeichen und Kapitelübersicht.
 - WAV-Cache bis 512 MB; einzelne Kapitel vorberechnen und erneut anhören.
@@ -47,3 +47,8 @@ LESEWERK is an experimental offline audiobook reader for Android (Android 8+, AR
 ## Lizenz / License
 
 LESEWERK source: [GNU GPL v3](LICENSE). Pocket TTS by Kyutai, ONNX export by Duf-1, reference voice Jürgen (CC BY 4.0 as documented by the model provider); Qwen3 by Qwen, GGUF by Unsloth. See [model licenses](MODEL_LICENSES.md) and [third-party components](THIRD_PARTY_LICENSES.md). Third-party libraries and downloadable models retain their respective licenses. The distribution includes available license texts and source references. Some precompiled native dependencies have incomplete provenance documentation; see [release review](RELEASE_REVIEW.md). This notice does not replace applicable license obligations. Please report missing attribution via Issues.
+
+### Lesestil / Reading style
+Das Tempo der integrierten Stimme wird bei der Wiedergabe mit Tonhöhenkorrektur eingestellt. Im Schnellmodus gelten künstliche Satzpausen zwischen Gruppen; für exakte Pausen den Schnellmodus ausschalten. Die Buchanalyse mit individuellen Geräuschen ist geplant, noch nicht enthalten.
+
+Integrated voice playback uses pitch-preserving speed control. Fast mode inserts pauses between sentence groups; disable it for precise sentence pauses. Book-wide sound planning is not yet implemented.

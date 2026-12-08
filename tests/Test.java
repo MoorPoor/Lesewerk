@@ -1,0 +1,2 @@
+package de.lesewerk.reader;
+public class Test {public static void main(String[] args){String s=GermanSpeech.normalize("Am 27. Januar, d.h. heute, z. B. usw. Er kam.");System.out.println(s);if(!s.contains("siebenundzwanzigsten Januar")||!s.contains("das heißt")||!s.contains("zum Beispiel")||!s.contains("und so weiter"))throw new AssertionError(s);System.out.println(SpeechPacing.parts(s,450,0).size());}}
