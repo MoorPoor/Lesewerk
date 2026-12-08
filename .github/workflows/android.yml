@@ -1,35 +1,6 @@
-name: Android APK
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: "Signierte APK als Release veröffentlichen"
-        type: boolean
-        default: false
-      publish_acknowledged:
-        description: "Lizenzhinweise und offene Punkte gelesen; Veröffentlichung verantworten"
-        type: boolean
-        default: false
-permissions:
-  contents: read
-jobs:
-  build:
-    if: github.ref == 'refs/heads/main'
-    permissions:
-      contents: write
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-      - name: Android SDK
+
+    
+  
         run: |
           if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ] || [ ! -d "$ANDROID_HOME/build-tools/35.0.0" ]; then
             "$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)" --install "platforms;android-35" "build-tools;35.0.0"
@@ -42,6 +13,11 @@ jobs:
           mkdir -p app/libs
           curl -fL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.1/sherpa-onnx-2.0.1.aar -o app/libs/sherpa-onnx-2.0.1.aar
           echo 'a8d09d1d32f3eb8520482c6d3d43fae674681c5b050385967c70a3c2c9bf0ee7  app/libs/sherpa-onnx-2.0.1.aar' | sha256sum -c -
+      - name: Experimental HD native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y patchelf
+          bash scripts/prepare_hd.sh
       - name: Validate signing key
         env:
           KEY_B64: ${{ secrets.LESEWERK_KEYSTORE_B64 }}
@@ -91,7 +67,17 @@ jobs:
           curl -fL --retry 3 https://raw.githubusercontent.com/JetBrains/kotlin/v2.1.20/license/LICENSE.txt -o "$L/Kotlin-LICENSE.txt"
           curl -fL --retry 3 https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.6.4/LICENSE.txt -o "$L/Kotlinx-Coroutines-LICENSE.txt"
       - name: Build unsigned APK
-        run: gradle --no-daemon --stacktrace :app:assembleRelease
+        run: |
+          set -euo pipefail
+          H=app/src/main/third_party/onnxruntime/include/onnxruntime/core/session
+          if [ ! -s "$H/onnxruntime_cxx_api.h" ]; then
+            bash scripts/prepare_hd.sh
+          fi
+          for N in onnxruntime_cxx_api.h onnxruntime_c_api.h onnxruntime_cxx_inline.h onnxruntime_float16.h; do
+            test -s "$H/$N"
+          done
+          test -s app/src/main/jniLibs/arm64-v8a/liblesewerk_ort_hd.so
+          gradle --no-daemon --stacktrace :app:assembleRelease
       - name: Align and sign APK
         env:
           LESEWERK_KEY_PASSWORD: ${{ secrets.LESEWERK_KEY_PASSWORD }}
@@ -136,7 +122,9 @@ jobs:
         run: |
           VERSION=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)
           test -n "$VERSION"
+          if [[ "$VERSION" == 0.8.* ]]; then echo "Experimental 24L build: test signed artifact and complete native/model review before publishing"; exit 1; fi
           set -euo pipefail
           grep -Fx "Binary match: True" release-review/notices/ONNX-binary-provenance.txt
           tar -czf Lesewerk-release-review.tar.gz release-review
           gh release create "v$VERSION" Lesewerk.apk Lesewerk-release-review.tar.gz --target "$GITHUB_SHA" --title "LESEWERK $VERSION" --notes-file CHANGELOG.md
+
