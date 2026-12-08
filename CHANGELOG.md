@@ -1,3 +1,9 @@
+# 0.8.1 – HD-Build-Korrektur
+
+- Explizite Prüfung der ONNX-1.20-Header und Bibliothek vor Gradle und in CMake.
+- CI stellt fehlende Header vor dem Build erneut bereit. Experimentelle Veröffentlichung bleibt gesperrt.
+- Keine Änderung an Modellen, Signierung oder Wiedergabe.
+
 # 0.8.0 – experimentelle 24L-Engine
 
 - Optionale HD (INT8) und STUDIO (FP32) Modellpakete; STANDARD unverändert verfügbar.
