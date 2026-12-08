@@ -140,4 +140,3 @@ jobs:
           grep -Fx "Binary match: True" release-review/notices/ONNX-binary-provenance.txt
           tar -czf Lesewerk-release-review.tar.gz release-review
           gh release create "v$VERSION" Lesewerk.apk Lesewerk-release-review.tar.gz --target "$GITHUB_SHA" --title "LESEWERK $VERSION" --notes-file CHANGELOG.md
-
