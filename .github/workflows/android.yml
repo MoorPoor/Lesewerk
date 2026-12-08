@@ -55,6 +55,13 @@ jobs:
           umask 077
           printf '%s' "$KEY_B64" | base64 -d > "$RUNNER_TEMP/lesewerk.p12"
           keytool -list -keystore "$RUNNER_TEMP/lesewerk.p12" -storetype PKCS12 -alias lesewerk -storepass:env LESEWERK_KEY_PASSWORD >/dev/null
+      - name: Collect dependency notices before packaging
+        run: |
+          set -euo pipefail
+          gradle --no-daemon :app:copyRuntimeForNotices
+          find app/build/runtime-for-notices -type f \( -name "*.jar" -o -name "*.aar" \) -print0 | xargs -0 python3 scripts/collect_notices.py app/src/main/assets/licenses
+          curl -fL --retry 3 https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v2.0.1/LICENSE -o app/src/main/assets/licenses/Sherpa-ONNX-LICENSE.txt
+          curl -fL --retry 3 https://raw.githubusercontent.com/ggml-org/llama.cpp/b6000/LICENSE -o app/src/main/assets/licenses/llama.cpp-LICENSE.txt
       - name: Build unsigned APK
         run: gradle --no-daemon --stacktrace :app:assembleRelease
       - name: Align and sign APK
@@ -84,6 +91,10 @@ jobs:
           sha256sum Lesewerk.apk app/libs/sherpa-onnx-2.0.1.aar > release-review/checksums.txt
           git rev-parse HEAD > release-review/source-commit.txt
           cp LICENSE THIRD_PARTY_LICENSES.md MODEL_LICENSES.md RELEASE_REVIEW.md release-review/
+          cp -a app/src/main/assets/licenses/. release-review/notices/
+          git archive --format=tar.gz -o release-review/Lesewerk-source.tar.gz HEAD
+          curl -fL --retry 3 https://github.com/k2-fsa/sherpa-onnx/archive/refs/tags/v2.0.1.tar.gz -o release-review/sherpa-onnx-v2.0.1-source.tar.gz
+          curl -fL --retry 3 https://github.com/ggml-org/llama.cpp/archive/refs/tags/b6000.tar.gz -o release-review/llama.cpp-b6000-source.tar.gz
           python3 scripts/collect_notices.py release-review/notices app/libs/sherpa-onnx-2.0.1.aar Lesewerk.apk
       - uses: actions/upload-artifact@v4
         with:
