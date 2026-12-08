@@ -4,6 +4,7 @@ import pathlib
 import sys
 import zipfile
 out = pathlib.Path(sys.argv[1])
+out.mkdir(parents=True, exist_ok=True)
 for src in map(pathlib.Path, sys.argv[2:]):
     with zipfile.ZipFile(src) as z:
         def extract(archive, prefix):

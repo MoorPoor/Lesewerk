@@ -1,3 +1,10 @@
+## 0.7.0
+
+- Optionaler Schnellmodus mit Satzgruppen und zusätzlichen CPU-Thread-Einstellungen.
+- Automatische Update-Suche (optional).
+- Lizenzansicht und erweiterte Sammlung von Drittanbieterhinweisen und Quellarchiven im Build.
+- Öffentliche Freigabe weiterhin erst nach vollständiger Prüfung.
+
 ## 0.6.9
 
 - Mehr Abstand zwischen Player-Bedienelementen und neues App-Icon.

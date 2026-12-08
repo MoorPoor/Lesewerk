@@ -7,3 +7,6 @@ The GPLv3 application source and build scripts are included. Do not mark license
 3. Review all resolved Gradle dependencies and llama.cpp b6000 and its bundled components. Provide corresponding source as required and include notices in distribution. Verify model cards, reference voice attribution and terms for the separately fetched models.
 4. Check signing certificate continuity, verify APK and test updating without deleting data. Review public git history for accidentally committed secrets.
 5. Only after completion confirm both workflow inputs. Release includes the signed APK and audit bundle; the matching Git tag provides app source. Do not treat the audit bundle alone as complete corresponding source.
+
+## 0.7.0
+The review artifact additionally includes resolved archive notices, upstream source snapshots and the app source. These do not prove exact native build provenance. ONNX Runtime and statically linked dependency versions and notices remain to be verified; do not mark the review complete before that.

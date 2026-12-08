@@ -19,6 +19,15 @@ final class SpeechPacing {
   }
   return out;
  }
+ // Group complete sentences only; avoid repeated model initialization overhead per sentence.
+ static List<Part> grouped(String text,int pause){
+  List<Part> out=new ArrayList<>();StringBuilder b=new StringBuilder();
+  for(Part part:parts(text,pause,0)){
+   if(b.length()>0&&(b.length()+1+part.text.length()>240||b.toString().endsWith("?")||b.toString().endsWith("!"))){out.add(new Part(b.toString(),pause));b.setLength(0);}
+   if(b.length()>0)b.append(' ');b.append(part.text);
+  }
+  if(b.length()>0)out.add(new Part(b.toString(),pause));return out;
+ }
  static final class Wav implements Closeable {
   final RandomAccessFile f; final int rate; long count;
   Wav(File path,int r)throws IOException{rate=r;f=new RandomAccessFile(path,"rw");f.setLength(0);f.write(new byte[44]);}

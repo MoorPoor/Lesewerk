@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Hörbuchreader für Android · 0.6.9 · experimentelle Beta**
+**Offline-KI-Hörbuchreader für Android · 0.7.0 · experimentelle Beta**
 
 LESEWERK liest Bücher und Dokumente mit lokalen neuronalen Stimmen vor. Ziel ist eine natürliche, verständliche Hörbuchlesung ohne Cloud, Konto oder Abonnement.
 
@@ -32,6 +32,8 @@ Unter Leistung kannst du 1, 2 oder 5 Generierungsschritte wählen. Weniger Schri
 Die Vorausberechnung läuft während der Wiedergabe. Ist die Synthese dauerhaft langsamer als Echtzeit, kann der Puffer allein Aussetzer nicht verhindern. Kapitel vorberechnen oder Android-TTS verwenden kann dann helfen.
 
 Der Vordergrunddienst mit CPU-Wake-Lock unterstützt Wiedergabe und Kapitelvorbereitung im Hintergrund. Android kann die App trotzdem beenden oder drosseln. Das Beenden der App beendet die Lesung; eine vollständige Wiederherstellung eines laufenden Players ist noch nicht implementiert. Erlaube bei Bedarf Wiedergabe-Benachrichtigungen in den Einstellungen. Der Bildschirm muss nicht eingeschaltet bleiben.
+
+Der optionale Schnellmodus bündelt kurze Sätze, um weniger separate Modellaufrufe zu benötigen. Innerhalb solcher Gruppen sind die Satzpausen nicht exakt einstellbar. Die automatische Update-Suche beim Start lässt sich unter Software aktivieren. Lizenztexte sind unter Software → Open-Source-Lizenzen einsehbar.
 
 ## Grenzen und Datenschutz
 

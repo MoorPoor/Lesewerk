@@ -21,3 +21,6 @@ Native experimentelle Regie: [llama.cpp b6000](https://github.com/ggml-org/llama
 ## Release-Prüfung 0.6.9
 
 Die Entfernung von eSpeak NG und Piper-Phonemize ist für 2.x upstream dokumentiert: https://github.com/k2-fsa/sherpa-onnx/issues/4257 . Das ist keine Zertifizierung des Android-AAR. ONNX Runtime und dessen genaue native/transitive Lizenztexte müssen anhand des ausgelieferten Artefakts geprüft werden. Siehe RELEASE_REVIEW.md.
+
+## Resolved runtime inventory (0.6.9 review)
+Bouncy Castle bcprov, bcpkix, bcutil 1.72 (Bouncy Castle license); Commons Codec 1.17.1, Commons IO 2.16.1, Commons Lang 3.16.0 (Apache-2.0); JetBrains annotations 13.0 and kotlinx coroutines 1.6.4 (Apache-2.0); AndroidX core, annotation, collection, concurrent, interpolator, lifecycle, arch core, profileinstaller, startup, tracing, versionedparcelable (Apache-2.0); Guava listenablefuture 1.0 (Apache-2.0). Native ONNX Runtime (MIT project, exact version and third-party notices pending). See resolved dependency report for exact versions.
