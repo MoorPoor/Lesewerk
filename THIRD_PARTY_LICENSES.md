@@ -30,3 +30,6 @@ Bouncy Castle bcprov, bcpkix, bcutil 1.72 (Bouncy Castle license); Commons Codec
 The Sherpa v2.0.1 ARM64 shared-runtime CMake configuration identifies the supplier archive `onnxruntime-android-1.28.2.zip` (SHA-256 `01518867f78241138b6aa25925802e843a4fa9085af8d303d49e35bbb52aff4d`). CI downloads it, verifies its checksum, compares the ARM64 runtime byte-for-byte by SHA-256 with the AAR, and extracts available notices. It also packages upstream ONNX Runtime license and third-party notices, with the selected reference recorded. Upstream reference texts do not establish the exact supplier source revision or complete native dependency inventory. Bouncy Castle 1.72 license and llama.cpp b6000 bundled notices are collected separately.
 
 Sources: https://github.com/csukuangfj/onnxruntime-libs/tree/v1.28.2 ; https://github.com/microsoft/onnxruntime ; https://github.com/bcgit/bc-java/tree/r1rv72 .
+
+## Java license supplement
+The APK includes the Apache-2.0 license and Java-dependencies.txt attribution, plus PDFBox LICENSE/NOTICE, Kotlin and coroutines license texts downloaded by CI from versioned upstream sources. See the review bundle for the resolved versions.

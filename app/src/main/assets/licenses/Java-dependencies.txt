@@ -1,0 +1,8 @@
+Java runtime dependency attribution (resolved 0.7.2 build)
+Apache License 2.0: see Apache-2.0.txt.
+AndroidX Core 1.13.1 and transitives: Android Open Source Project contributors; https://android.googlesource.com/platform/frameworks/support/
+Kotlin stdlib 2.1.20 and JetBrains annotations 13.0: JetBrains and contributors; https://github.com/JetBrains/kotlin ; https://github.com/JetBrains/java-annotations
+Kotlinx coroutines 1.6.4: JetBrains and contributors; https://github.com/Kotlin/kotlinx.coroutines
+Guava listenablefuture 1.0: Google and contributors; https://github.com/google/guava
+PDFBox Android 2.0.27.0: Tom Roush and contributors, Apache Software Foundation and contributors; https://github.com/TomRoush/PdfBox-Android/tree/v2.0.27.0
+See the original notices bundled by CI for further copyright information. This inventory does not certify completeness of native notices.
