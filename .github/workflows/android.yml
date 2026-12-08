@@ -51,10 +51,6 @@ jobs:
       - name: Experimental HD native dependencies
         timeout-minutes: 12
         run: |
-          if ! command -v patchelf >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y patchelf
-          fi
           bash scripts/prepare_hd.sh
       - name: Validate signing key
         env:
@@ -115,7 +111,7 @@ jobs:
           for N in onnxruntime_cxx_api.h onnxruntime_c_api.h onnxruntime_cxx_inline.h onnxruntime_float16.h; do
             test -s "$H/$N"
           done
-          test -s app/src/main/jniLibs/arm64-v8a/liblesewerk_ort_hd.so
+          test -s app/src/main/jniLibs/arm64-v8a/liblese_ort_hd.so
           gradle --no-daemon --stacktrace :app:assembleRelease
       - name: Align and sign APK
         env:
@@ -126,6 +122,13 @@ jobs:
           "$BT/zipalign" -P 16 -f -v 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" sign --ks "$RUNNER_TEMP/lesewerk.p12" --ks-type PKCS12 --ks-key-alias lesewerk --ks-pass env:LESEWERK_KEY_PASSWORD --key-pass env:LESEWERK_KEY_PASSWORD --out Lesewerk.apk "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" verify --verbose --print-certs Lesewerk.apk
+      - name: Verify packaged HD ELF version tables
+        run: |
+          set -euo pipefail
+          unzip -p Lesewerk.apk lib/arm64-v8a/liblese_ort_hd.so > "$RUNNER_TEMP/hd-packaged.so"
+          readelf -WV app/src/main/jniLibs/arm64-v8a/liblese_ort_hd.so > "$RUNNER_TEMP/hd-source-versions.txt"
+          readelf -WV "$RUNNER_TEMP/hd-packaged.so" > "$RUNNER_TEMP/hd-apk-versions.txt"
+          diff -u "$RUNNER_TEMP/hd-source-versions.txt" "$RUNNER_TEMP/hd-apk-versions.txt"
       - name: Remove temporary key
         if: always()
         run: rm -f "$RUNNER_TEMP/lesewerk.p12" "$RUNNER_TEMP/aligned.apk"
