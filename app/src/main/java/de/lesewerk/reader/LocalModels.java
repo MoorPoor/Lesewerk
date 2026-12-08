@@ -26,8 +26,9 @@ final class LocalModels {
   }finally{erase(staging);}
  }
  static File findModel(File d,String id){if(valid(d,id))return d;File[] fs=d.listFiles();if(fs!=null)for(File f:fs)if(f.isDirectory()){File hit=findModel(f,id);if(hit!=null)return hit;}return null;}
- private float[] reference; private int referenceRate; private int threads=4,activeThreads=0;
+ private float[] reference; private int referenceRate; private int threads=4,activeThreads=0,steps=2;
  void setThreads(int n){threads=n;}
+ void setSteps(int n){steps=n==1||n==2||n==5?n:2;}
  void synthesize(String id,String text,float rate,File out,int sentence,int clause,int direction)throws Exception{
   synthesize(id,text,rate,out,sentence,clause,direction,-1);
  }
@@ -37,7 +38,7 @@ final class LocalModels {
   p.setLmMain(new File(d,"lm_main.int8.onnx").getPath());p.setLmFlow(new File(d,"lm_flow.int8.onnx").getPath());p.setEncoder(new File(d,"encoder.onnx").getPath());p.setDecoder(new File(d,"decoder.onnx").getPath());p.setTextConditioner(new File(d,"text_conditioner.onnx").getPath());p.setVocabJson(new File(d,"vocab.json").getPath());p.setTokenScoresJson(new File(d,"token_scores.json").getPath());
   WavReference w=WavReference.read(new File(d,"voices/juergen.wav"));reference=w.samples;referenceRate=w.rate;
   OfflineTtsModelConfig m=new OfflineTtsModelConfig();m.setPocket(p);m.setNumThreads(threads);OfflineTtsConfig cfg=new OfflineTtsConfig();cfg.setModel(m);tts=new OfflineTts(null,cfg);active=id;activeThreads=threads;}
-  GenerationConfig g=new GenerationConfig();g.setReferenceAudio(reference);g.setReferenceSampleRate(referenceRate);g.setSpeed(rate);g.setNumSteps(5);
+  GenerationConfig g=new GenerationConfig();g.setReferenceAudio(reference);g.setReferenceSampleRate(referenceRate);g.setSpeed(rate);g.setNumSteps(steps);
   java.util.List<SpeechPacing.Part> parts=SpeechPacing.parts(GermanSpeech.normalize(text),sentence,clause);
   if(parts.isEmpty())throw new IOException("Leerer Text");
   SpeechPacing.Wav wav=null;

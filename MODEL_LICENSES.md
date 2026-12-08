@@ -21,4 +21,4 @@ CC0-Lizenzen von Trainingsdaten sind nicht automatisch Lizenzen der daraus train
 
 ## Regie-Modell (0.6.2)
 
-Qwen3-0.6B Q4_K_M, quantisiert durch Unsloth: https://huggingface.co/unsloth/Qwen3-0.6B-GGUF ; Original: https://huggingface.co/Qwen/Qwen3-0.6B . Apache-2.0 laut Modellkarte; separat geladen, keine Inferenz integriert.
+Qwen3-0.6B Q4_K_M, quantisiert durch Unsloth: https://huggingface.co/unsloth/Qwen3-0.6B-GGUF ; Original: https://huggingface.co/Qwen/Qwen3-0.6B . Apache-2.0 laut Modellkarte; separat geladen; experimentelle lokale Inferenz über llama.cpp seit 0.6.6.

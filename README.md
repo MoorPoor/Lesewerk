@@ -1,68 +1,46 @@
 # LESEWERK
 
-**Offline-KI-Vorlese-App für Android · 0.6.8 (experimentelle Beta)**
+**Offline-KI-Hörbuchreader für Android · 0.6.9 · experimentelle Beta**
 
-LESEWERK verwandelt Bücher und Dokumente in gesprochene Lesungen. Das Ziel ist eine natürliche Hörbuchstimme, ohne Cloud-Dienst oder Abonnement.
+LESEWERK liest Bücher und Dokumente mit lokalen neuronalen Stimmen vor. Ziel ist eine natürliche, verständliche Hörbuchlesung ohne Cloud, Konto oder Abonnement.
+
+[**APK herunterladen / Download**](https://github.com/MoorPoor/Lesewerk/releases) · [Fehler melden](https://github.com/MoorPoor/Lesewerk/issues) · [Versionsverlauf](CHANGELOG.md)
+
+Öffentliche APKs erscheinen dort nach Freigabe. Bis dahin steht möglicherweise noch kein Download zur Verfügung.
 
 ## Funktionen
 
-- PDF mit Textschicht, DRM-freies EPUB und TXT öffnen.
-- Lokale neuronale Stimmen herunterladen, auswählen und offline verwenden.
-- Alternativ eine installierte Android-Text-in-Sprache-Engine nutzen.
-- Stimmen mit einer Hörprobe vergleichen und Tempo einstellen.
-- Bibliothek mit automatischer Leseposition pro Buch und manuellen Lesezeichen.
-- Einstellbare Satz- und Teilpausen bei Pocket TTS, Abschnittspausen im Hörbuchmodus, Stimmenlautstärke und einstellbarer Vorausberechnung (mindestens zwei, drei oder sechs Folgeabschnitte).
-- Software-Updates aus öffentlichen GitHub-Releases herunterladen.
+- PDF mit Textschicht, DRM-freies EPUB und TXT.
+- Deutsche Pocket-TTS-Stimme Jürgen (INT8, ca. 120 MB Download), direkt in der App installierbar; alternativ Android-TTS.
+- Einstellbare Satz-, Teil- und Absatzpausen, Tempo, Lautstärke und Sprachqualität.
+- Experimentelle lokale Regie mit Qwen3 0.6B (optional, ca. 397 MB); regelbasierte Alternative.
+- Bibliothek, automatische Hörposition pro Buch, manuelle Lesezeichen und Kapitelübersicht.
+- WAV-Cache bis 512 MB; einzelne Kapitel vorberechnen und erneut anhören.
+- Vordergrunddienst für Wiedergabe und Vorausberechnung bei ausgeschaltetem Bildschirm (experimentell).
+- Signierte Updates aus öffentlichen Releases; alternativ APK-Datei importieren.
 
-## Kapitel und Audiocache
+## Installation und Bedienung
 
-- EPUB: Inhaltsverzeichnis (EPUB 3 / NCX) und Kapiteldateien; Sprünge erfolgen abschnittsgenau. PDF: vorhandene Lesezeichen, soweit der Seitenanfang im extrahierten Text wiedergefunden wird; sonst wie bei TXT einfache Erkennung nummerierter Kapitelüberschriften.
-- Bereits importierte EPUBs einmal erneut aus der Originaldatei öffnen, um die Kapitelstruktur zu übernehmen.
-- Über „Inhalt“ Kapitel auswählen oder das aktuelle Kapitel mit integrierter Pocket-TTS-Stimme vorberechnen. Der Fortschritt erscheint im Player; Kapitel, deren Abschnitte vollständig gehört oder im aktuellen Cache vorhanden sind, werden markiert. Stop bricht nach dem laufenden Abschnitt ab.
-- Fertige lokale WAV-Abschnitte werden bis zu 512 MB dauerhaft gespeichert und bei gleichen Sprachparametern wiederverwendet. Ältere Dateien werden automatisch entfernt; Einstellungen → Audiocache löschen entfernt alle. Android-TTS wird nicht dauerhaft gespeichert.
+Android 8 oder neuer, ARM64. Lade `Lesewerk.apk` aus den Releases, öffne die Datei und bestätige gegebenenfalls die Installation aus dieser Quelle. Updates müssen dieselbe Signatur besitzen.
 
-## Aktuell
+Öffne ein Buch, wähle unter Einstellungen → Lesestimme Pocket TTS und lade die Stimme herunter. Teste die Hörprobe und drücke Lesen. Nach dem Download funktioniert die integrierte Stimme offline. Unter Inhalt kannst du Kapitel auswählen oder vorberechnen. Bereits früher importierte EPUBs einmal erneut öffnen, um das Inhaltsverzeichnis zu übernehmen. Die Hörposition wird abschnittsgenau gespeichert.
 
-- Wiedergabestart nach dem ersten fertigen Abschnitt; weitere Abschnitte werden während der Wiedergabe erzeugt.
-- Typografische Anführungszeichen werden für die Sprachsynthese entfernt; der Buchtext bleibt unverändert.
-- Qwen-Regie analysiert etwa jeden dritten Abschnitt; der erste Abschnitt nutzt die Regelregie.
+## Leistung und Hintergrundbetrieb
 
-## Installation
+Unter Leistung kannst du 1, 2 oder 5 Generierungsschritte wählen. Weniger Schritte können die Generierung beschleunigen, aber die Sprachqualität verändern. Die Anzeige RTF beschreibt das Verhältnis von Berechnungszeit zu Audiolänge: unter 1 bedeutet schneller als Echtzeit. Bei langsamer Generierung wird die Qwen-Regie während der Live-Lesung zugunsten der Regelregie ausgesetzt. Für vorberechnete Kapitel kann sie weiterhin verwendet werden.
 
-Voraussetzung: Android 8 oder neuer, ARM64 (arm64-v8a). Lade `Lesewerk.apk` aus den [Releases](https://github.com/MoorPoor/Lesewerk/releases) herunter, sobald ein öffentliches Release verfügbar ist. Öffne die APK und bestätige gegebenenfalls die Installation aus dieser Quelle. Für Updates muss die Signatur mit der installierten App übereinstimmen.
+Die Vorausberechnung läuft während der Wiedergabe. Ist die Synthese dauerhaft langsamer als Echtzeit, kann der Puffer allein Aussetzer nicht verhindern. Kapitel vorberechnen oder Android-TTS verwenden kann dann helfen.
 
-## Ein Buch hören
+Der Vordergrunddienst mit CPU-Wake-Lock unterstützt Wiedergabe und Kapitelvorbereitung im Hintergrund. Android kann die App trotzdem beenden oder drosseln. Das Beenden der App beendet die Lesung; eine vollständige Wiederherstellung eines laufenden Players ist noch nicht implementiert. Erlaube bei Bedarf Wiedergabe-Benachrichtigungen in den Einstellungen. Der Bildschirm muss nicht eingeschaltet bleiben.
 
-1. Öffne ein Dokument in LESEWERK.
-2. Öffne über das Zahnrad die Einstellungen und wähle Pocket TTS oder Android-TTS.
-3. Lade bei Pocket TTS die Stimme direkt in den Einstellungen herunter und wähle sie aus.
-4. Nutze die Hörprobe und passe das Tempo an. Starte die Wiedergabe.
+## Grenzen und Datenschutz
 
-Die lokalen Modelle benötigen Speicherplatz und je nach Smartphone unterschiedlich viel Rechenleistung. Nach dem Download ist für diese Stimmen kein Internet erforderlich.
+LESEWERK ist eine experimentelle Beta. OCR, DRM, echte Charakterstimmen und Geräuschkulissen sind nicht integriert. Die Regie beeinflusst Tempo und Pausen, keine echte emotionale Stimmsteuerung. PDF-Kapitel werden nur soweit erkennbar übernommen. Alte Piper-/Kokoro-Modelle sind mit der aktuellen Engine nicht verfügbar. Externe TTS-Engines haben eigene Datenschutzbedingungen. Integrierte Modelle verarbeiten Text lokal; Internet dient Modell- und Softwaredownloads. [Datenschutz](PRIVACY.md).
 
-Beim Öffnen eines Buches aus der Bibliothek wird der zuletzt gehörte Abschnitt wiederhergestellt. Lesezeichen lassen sich zusätzlich manuell speichern, aufrufen und löschen. Eine exakte Zeitposition innerhalb eines Abschnitts wird noch nicht gespeichert.
+## English
 
-## Stimmen
+LESEWERK is an experimental offline audiobook reader for Android (Android 8+, ARM64). Open PDF files with a text layer, DRM-free EPUB or TXT, download the German Pocket TTS voice in Settings, and listen. The app includes bookmarks, chapter navigation, adjustable pauses and speed, local audio caching and optional experimental Qwen-based pacing. Background playback is experimental and may be restricted by Android. Signed APKs will be available from [Releases](https://github.com/MoorPoor/Lesewerk/releases) after release review. No cloud account is needed for integrated local voices after download.
 
-| Stimme | Beschreibung |
-| --- | --- |
-| Pocket TTS · Jürgen | Deutsche INT8-Stimme, ca. 120 MB Download; direkt integriert, experimentell |
-| Android TTS | Installierte Systemstimmen, einschließlich externer Pocket-TTS-Engine |
+## Lizenz / License
 
-Die neue integrierte Runtime unterstützt die alten Piper-/Kokoro-Modelle in dieser Version nicht. Ihre Dateien werden beim Update nicht gelöscht. Stattdessen kannst du Pocket TTS oder Android-TTS auswählen. Für die integrierte Stimme ist keine weitere App erforderlich.
-
-Die Wiedergabe startet nach dem ersten fertigen Abschnitt. Bis zu zwölf Abschnitte werden während des Hörens vorausberechnet. Die CPU-Threads sind einstellbar. Der dauerhafte Cache enthält lokal erzeugte Pocket-TTS-Abschnitte; ein Hörbuch-Export ist noch nicht verfügbar.
-
-## Datenschutz und Grenzen
-
-Die integrierte Sprachsynthese verarbeitet Text auf dem Gerät. Internet wird für Modell- und Softwaredownloads benötigt. Externe Android-TTS-Engines können eigene Datenschutzregeln haben. Siehe [Datenschutz](PRIVACY.md).
-
-LESEWERK befindet sich in Entwicklung. Gescannte PDFs benötigen eine Textschicht (OCR ist nicht integriert). Kontextabhängige Emotionen, Charakterstimmen und Geräuschkulissen sind noch Zukunftsziele. Hintergrundwiedergabe ist noch nicht zuverlässig gewährleistet.
-
-## Lizenz und Feedback
-
-Der eigene LESEWERK-Quellcode steht unter [GNU GPL v3](LICENSE). Bibliotheken und Modelle haben eigene Lizenzbedingungen: [Bibliotheken](THIRD_PARTY_LICENSES.md), [Modelle](MODEL_LICENSES.md). Fehler und Ideen können über [GitHub Issues](https://github.com/MoorPoor/Lesewerk/issues) gemeldet werden. [Versionsverlauf](CHANGELOG.md).
-
-## Experimentelle Regie und Updates
-
-Unter Einstellungen → Regie lässt sich Qwen3 0.6B als GGUF-Modell herunterladen und löschen. Aktiviere Qwen-Regie und stelle die Regie-Intensität über null ein. Die experimentelle lokale Analyse klassifiziert den aktuellen Absatz mit vorherigem Absatz als Kontext und steuert Tempo und Pausen bei Pocket TTS. Bei fehlendem Modell oder einem erkannten Laufzeitfehler greifen die bisherigen Regeln. Der native Android-Build und die Sprachqualität sind noch nicht getestet. Zahlen werden vor der Synthese in deutsche Wörter umgewandelt; Jahreszahlen werden heuristisch erkannt. Der angezeigte Buchtext bleibt unverändert. Der Download ist optional. Unter Software kann eine bereits heruntergeladene, neuere APK mit identischer Signatur ausgewählt und installiert werden. Online-Updates benötigen ein öffentliches GitHub-Release mit `Lesewerk.apk`.
+LESEWERK source: [GNU GPL v3](LICENSE). Pocket TTS by Kyutai, ONNX export by Duf-1, reference voice Jürgen (CC BY 4.0 as documented by the model provider); Qwen3 by Qwen, GGUF by Unsloth. See [model licenses](MODEL_LICENSES.md) and [third-party components](THIRD_PARTY_LICENSES.md). The binary release review is not yet complete.

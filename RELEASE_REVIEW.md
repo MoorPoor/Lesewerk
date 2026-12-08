@@ -1,0 +1,9 @@
+# Release review (maintainers)
+
+The GPLv3 application source and build scripts are included. Do not mark license_reviewed until the exact distributed binary and corresponding sources have been reviewed. The workflow now emits a review artifact even for private test builds.
+
+1. Review `release-review/gradle-dependencies.txt`, `aar-entries.txt`, `apk-entries.txt`, `checksums.txt`, and extracted notices. These are evidence, not an automated legal determination.
+2. Obtain matching notices/source provenance for the exact Sherpa 2.0.1 AAR, including the ONNX Runtime and statically linked dependencies; include applicable license/NOTICE texts. Upstream issue https://github.com/k2-fsa/sherpa-onnx/issues/4257 documents removal of eSpeak and Piper-phonemize but does not certify the AAR.
+3. Review all resolved Gradle dependencies and llama.cpp b6000 and its bundled components. Provide corresponding source as required and include notices in distribution. Verify model cards, reference voice attribution and terms for the separately fetched models.
+4. Check signing certificate continuity, verify APK and test updating without deleting data. Review public git history for accidentally committed secrets.
+5. Only after completion confirm both workflow inputs. Release includes the signed APK and audit bundle; the matching Git tag provides app source. Do not treat the audit bundle alone as complete corresponding source.

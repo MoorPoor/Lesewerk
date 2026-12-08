@@ -17,3 +17,7 @@ Die neue 2.0.1-Kotlin-API markiert dataDir als ignoriert; das frühere eSpeak-Ba
 ## llama.cpp
 
 Native experimentelle Regie: [llama.cpp b6000](https://github.com/ggml-org/llama.cpp/tree/b6000), MIT-Lizenz ([Lizenztext](https://github.com/ggml-org/llama.cpp/blob/b6000/LICENSE)). Die Lizenz- und Quellcodepflichten des vollständigen APK-Builds bleiben vor öffentlicher Verteilung zu prüfen.
+
+## Release-Prüfung 0.6.9
+
+Die Entfernung von eSpeak NG und Piper-Phonemize ist für 2.x upstream dokumentiert: https://github.com/k2-fsa/sherpa-onnx/issues/4257 . Das ist keine Zertifizierung des Android-AAR. ONNX Runtime und dessen genaue native/transitive Lizenztexte müssen anhand des ausgelieferten Artefakts geprüft werden. Siehe RELEASE_REVIEW.md.

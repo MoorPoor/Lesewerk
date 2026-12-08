@@ -1,3 +1,11 @@
+## 0.6.9
+
+- Mehr Abstand zwischen Player-Bedienelementen und neues App-Icon.
+- Pocket TTS mit 1/2/5 Generierungsschritten, Cache nach Qualitätsstufe getrennt, RTF-Anzeige.
+- Adaptive Live-Regie bei langsamer Synthese, einstellbare Vorausberechnung.
+- Experimenteller Vordergrunddienst und CPU-Wake-Lock für Lesen und Kapitelvorbereitung.
+- Öffentliche zweisprachige README, Release-Prüfunterlagen.
+
 ## 0.6.8
 
 - EPUB-Inhaltsverzeichnis (NAV/NCX), Kapitelnavigation, PDF-Lesezeichen (best effort), heuristische Überschriften für PDF/TXT.
