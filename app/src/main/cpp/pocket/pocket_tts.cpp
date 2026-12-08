@@ -2653,11 +2653,15 @@ private:
 
 extern "C" {
 
+static thread_local std::string ptt_init_error;
+const char* ptt_last_init_error() { return ptt_init_error.c_str(); }
+
 void* ptt_create(const char* models_dir, const char* voices_dir,
                  const char* tokenizer_path, const char* precision,
                  float temperature, int lsd_steps, int num_threads,
                  int sentence_pause_ms, int max_text_tokens) {
     try {
+        ptt_init_error.clear();
         init_hd_ort();
         pocket_tts::Config cfg;
         if (models_dir) cfg.models_dir = models_dir;
@@ -2671,6 +2675,7 @@ void* ptt_create(const char* models_dir, const char* voices_dir,
         cfg.max_text_tokens = std::clamp(max_text_tokens, 10, 200);
         return new pocket_tts::PocketTTS(cfg);
     } catch (const std::exception& e) {
+        ptt_init_error = e.what();
         std::cerr << "[pocket-tts] init error: " << e.what() << "\n";
         return nullptr;
     }

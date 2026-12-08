@@ -1,9 +1,11 @@
 #include <jni.h>
+#include <android/log.h>
 #include <atomic>
 #include <mutex>
 #include <string>
 
 extern "C" {
+const char* ptt_last_init_error();
 void* ptt_create(const char*, const char*, const char*, const char*, float, int, int, int, int);
 void ptt_destroy(void*);
 void* ptt_stream_start(void*, const char*, const char*);
@@ -39,7 +41,14 @@ Java_de_lesewerk_reader_NativePocketTts_nativeCreate(
     env->ReleaseStringUTFChars(models, model_path);
     env->ReleaseStringUTFChars(voices, voice_path);
     env->ReleaseStringUTFChars(precision, precision_value);
-    if (!engine->tts) { delete engine; return 0; }
+    if (!engine->tts) {
+        delete engine;
+        const char* error = ptt_last_init_error();
+        __android_log_print(ANDROID_LOG_ERROR, "LesewerkHD", "%s", error);
+        jclass exception = env->FindClass("java/lang/IllegalStateException");
+        if (exception) env->ThrowNew(exception, error && *error ? error : "Unknown native initialization error");
+        return 0;
+    }
     return reinterpret_cast<jlong>(engine);
 }
 

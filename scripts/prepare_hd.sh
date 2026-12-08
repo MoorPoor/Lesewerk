@@ -36,4 +36,3 @@ python3 scripts/collect_notices.py app/src/main/assets/licenses "$T/ort.aar"
 for N in LICENSE ThirdPartyNotices.txt; do curl -fL --connect-timeout 15 --max-time 90 --retry 2 --retry-max-time 120 "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.20.0/$N" -o "app/src/main/assets/licenses/ORT-HD-$N.txt"; done
 for pair in 'google/sentencepiece/v0.2.1/LICENSE' 'mackron/dr_libs/50bb723e6a459dbb781e26cefee4fd9ca6714d6a/LICENSE'; do curl -fL --connect-timeout 15 --max-time 90 --retry 2 --retry-max-time 120 "https://raw.githubusercontent.com/$pair" -o "app/src/main/assets/licenses/$(echo "$pair" | cut -d/ -f2)-LICENSE.txt"; done
 cp app/src/main/cpp/pocket/LICENSE* app/src/main/assets/licenses/
-

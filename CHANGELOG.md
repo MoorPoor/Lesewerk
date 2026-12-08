@@ -1,3 +1,12 @@
+## 0.8.4 (experimental)
+
+- Preserve native HD initialization errors and expose a copyable diagnostic dialog during playback.
+- No change to model files or runtime versions.
+
+## 0.8.3 (experimental)
+
+- Verified HD runtime download cache, fallback Maven mirrors and bounded CI timeouts.
+
 # 0.8.2 – HD-Linker-Korrektur
 
 - Versionsabfrage verwendet dieselbe dynamisch geladene ONNX-API wie die HD-Engine; kein direkter OrtGetApiBase-Link mehr.
