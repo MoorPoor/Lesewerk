@@ -1,3 +1,14 @@
+## 0.7.6
+- Automatische, inkrementelle Audiovorausberechnung mit Vorrang für die Wiedergabewarteschlange.
+- Einstellbare Kapitelziele, Cache-Grenze, Akkuschwelle und Vorbereitung bei Pause.
+- Audiovorrat in Minuten; vorhandene Regiepläne werden genutzt.
+
+## 0.7.5
+- Optionale sparsame Geräuschinszenierung auf separatem Audioplayer.
+- Acht prozedurale Testgeräusche, Hörproben, Lautstärke und Dichte.
+- Regelbasierte Einsätze mit Mindestabstand; keine zusätzliche KI-Inferenz.
+- Versionsanzeige in Einstellungen korrigiert.
+
 ## 0.7.4
 - Lokaler, fortsetzbarer Qwen-Regieplan pro Buch oder Kapitel, getrennt von Sprachsynthese.
 - Gespeicherte Stimmungen bei Wiedergabe und Kapitelvorbereitung nutzen; getrennte Cache-Schlüssel.

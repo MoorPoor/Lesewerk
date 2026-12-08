@@ -10,7 +10,7 @@ Diese Beschreibung ist auf den aktuellen Prototyp bezogen; keine abschließende 
 
 Die Bibliothek speichert extrahierten Buchtext, Titel, Abschnittsposition und manuelle Lesezeichen lokal im privaten App-Speicher. Qwen analysiert Text lokal; eine Cloud-Anfrage ist dafür nicht vorgesehen.
 
-Der Audiocache speichert lokal erzeugte Sprachdateien im privaten App-Speicher (bis zu 512 MB). Er kann in den Einstellungen gelöscht werden.
+Der Audiocache speichert lokal erzeugte Sprachdateien im privaten App-Speicher (einstellbar: 512 MB bis 10 GB). Er kann in den Einstellungen gelöscht werden.
 
 Importierte WAV-Stimmreferenzen bleiben im privaten App-Speicher; es erfolgt kein Upload.
 
