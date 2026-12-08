@@ -1,3 +1,9 @@
+## 0.8.5 (experimental)
+
+- Rename HD ONNX SONAME in place, without patchelf or relocation of ELF metadata.
+- Verify ELF version and dynamic tables before packaging; compare version tables in signed APK.
+- Android runtime validation pending.
+
 ## 0.8.4 (experimental)
 
 - Preserve native HD initialization errors and expose a copyable diagnostic dialog during playback.

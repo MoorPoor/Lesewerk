@@ -23,14 +23,15 @@ verify "$AAR" || { echo 'No verified ONNX Runtime 1.20.0 archive available' >&2;
 cp "$AAR" "$T/ort.aar"
 D=app/src/main/jniLibs/arm64-v8a; H=app/src/main/third_party/onnxruntime/include/onnxruntime/core/session
 mkdir -p "$D" "$H" app/src/main/assets/licenses
-unzip -p "$T/ort.aar" jni/arm64-v8a/libonnxruntime.so > "$D/liblesewerk_ort_hd.so"
-patchelf --set-soname liblesewerk_ort_hd.so "$D/liblesewerk_ort_hd.so"
+rm -f "$D/liblesewerk_ort_hd.so"
+unzip -p "$T/ort.aar" jni/arm64-v8a/libonnxruntime.so > "$T/libonnxruntime.so"
+python3 scripts/rename_hd_soname.py "$T/libonnxruntime.so" "$D/liblese_ort_hd.so"
 unzip -q "$T/ort.aar" 'headers/*.h' -d "$T"
 cp "$T"/headers/*.h "$H/"
 for header in onnxruntime_cxx_api.h onnxruntime_c_api.h onnxruntime_cxx_inline.h onnxruntime_float16.h; do
   test -s "$H/$header" || { echo "Missing HD ONNX header: $H/$header" >&2; exit 1; }
 done
-test -s "$D/liblesewerk_ort_hd.so"
+test -s "$D/liblese_ort_hd.so"
 ls -l "$H"
 python3 scripts/collect_notices.py app/src/main/assets/licenses "$T/ort.aar"
 for N in LICENSE ThirdPartyNotices.txt; do curl -fL --connect-timeout 15 --max-time 90 --retry 2 --retry-max-time 120 "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.20.0/$N" -o "app/src/main/assets/licenses/ORT-HD-$N.txt"; done

@@ -49,7 +49,7 @@
 static const OrtApiBase* hd_ort_base = nullptr;
 static void init_hd_ort() {
     static const bool initialized = [] {
-        void* lib = dlopen("liblesewerk_ort_hd.so", RTLD_NOW | RTLD_LOCAL);
+        void* lib = dlopen("liblese_ort_hd.so", RTLD_NOW | RTLD_LOCAL);
         if (!lib) throw std::runtime_error(dlerror());
         auto get = reinterpret_cast<const OrtApiBase* (ORT_API_CALL*)()>(dlsym(lib, "OrtGetApiBase"));
         if (!get) throw std::runtime_error("HD ORT API missing");

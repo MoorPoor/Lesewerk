@@ -21,7 +21,7 @@ endif()
 
 # Experimental HD runtime: do not link to Sherpa's ORT.
 get_filename_component(HD_ORT_HEADERS "${CMAKE_CURRENT_LIST_DIR}/../third_party/onnxruntime/include/onnxruntime/core/session" ABSOLUTE)
-set(HD_ORT_LIBRARY "${CMAKE_CURRENT_LIST_DIR}/../jniLibs/${ANDROID_ABI}/liblesewerk_ort_hd.so")
+set(HD_ORT_LIBRARY "${CMAKE_CURRENT_LIST_DIR}/../jniLibs/${ANDROID_ABI}/liblese_ort_hd.so")
 foreach(header onnxruntime_cxx_api.h onnxruntime_c_api.h onnxruntime_cxx_inline.h onnxruntime_float16.h)
   if(NOT EXISTS "${HD_ORT_HEADERS}/${header}")
     message(FATAL_ERROR "Missing HD ONNX header: ${HD_ORT_HEADERS}/${header}. Run bash scripts/prepare_hd.sh before Gradle.")
