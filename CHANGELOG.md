@@ -1,3 +1,11 @@
+## 0.7.1
+
+- Deutsche ausgeschriebene Datumsangaben und Bereinigung von Klammern/Sonderzeichen.
+- Eigene lokale WAV-Stimmreferenz; Rückkehr zu Jürgen.
+- Schnellmodus berücksichtigt Teilpausen und kürzere Gruppen bei Regie.
+- Zwei CPU-Threads als Standard für Neuinstallationen; Regie-Status im Player.
+- Audio-Cache-Schlüssel aktualisiert.
+
 ## 0.7.0
 
 - Optionaler Schnellmodus mit Satzgruppen und zusätzlichen CPU-Thread-Einstellungen.

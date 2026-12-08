@@ -20,11 +20,12 @@ final class SpeechPacing {
   return out;
  }
  // Group complete sentences only; avoid repeated model initialization overhead per sentence.
- static List<Part> grouped(String text,int pause){
+ static List<Part> grouped(String text,int pause){return grouped(text,pause,0,240);}
+ static List<Part> grouped(String text,int pause,int clause,int limit){
   List<Part> out=new ArrayList<>();StringBuilder b=new StringBuilder();
-  for(Part part:parts(text,pause,0)){
-   if(b.length()>0&&(b.length()+1+part.text.length()>240||b.toString().endsWith("?")||b.toString().endsWith("!"))){out.add(new Part(b.toString(),pause));b.setLength(0);}
-   if(b.length()>0)b.append(' ');b.append(part.text);
+  for(Part part:parts(text,pause,clause)){
+   if(b.length()>0&&(b.length()+1+part.text.length()>limit||b.toString().endsWith("?")||b.toString().endsWith("!"))){out.add(new Part(b.toString(),pause));b.setLength(0);}
+   if(b.length()>0)b.append(' ');b.append(part.text);if(clause>0&&part.pause==clause&&(part.text.endsWith(",")||part.text.endsWith(";")||part.text.endsWith(":"))){out.add(new Part(b.toString(),clause));b.setLength(0);}
   }
   if(b.length()>0)out.add(new Part(b.toString(),pause));return out;
  }

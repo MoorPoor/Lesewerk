@@ -6,7 +6,7 @@ import java.util.*;
 final class AudioCache {
  static final long LIMIT=512L*1024*1024;
  static File root(Context c){return new File(c.getFilesDir(),"speech-cache-v1");}
- static File file(Context c,String book,int index,String model,float rate,int sp,int cp,int dr,boolean ai,File director,int steps)throws Exception {String key=BookMarks.id("0.6.9|"+steps+"|"+book+"|"+index+"|"+model+"|"+rate+"|"+sp+"|"+cp+"|"+dr+"|"+ai+"|"+(ai?director.length():0)+"|"+(ai?director.lastModified():0));return new File(root(c),key+".wav");}
+ static File file(Context c,String book,int index,String model,float rate,int sp,int cp,int dr,boolean ai,File director,int steps)throws Exception {File ref=new File(c.getFilesDir(),"custom-voice.wav");String key=BookMarks.id("0.7.1|"+ref.length()+"|"+ref.lastModified()+"|"+steps+"|"+book+"|"+index+"|"+model+"|"+rate+"|"+sp+"|"+cp+"|"+dr+"|"+ai+"|"+(ai?director.length():0)+"|"+(ai?director.lastModified():0));return new File(root(c),key+".wav");}
  static double seconds(File f){try(RandomAccessFile r=new RandomAccessFile(f,"r")){if(r.length()<44)return 0;r.seek(28);long bytesPerSecond=Integer.reverseBytes(r.readInt())&0xffffffffL;return bytesPerSecond>0?(r.length()-44)/(double)bytesPerSecond:0;}catch(IOException e){return 0;}}
  static boolean valid(File f){if(f.length()<=44)return false;try(RandomAccessFile r=new RandomAccessFile(f,"r")){return r.readInt()==0x52494646 && (r.skipBytes(4)==4) && r.readInt()==0x57415645;}catch(IOException e){return false;}}
  static boolean restore(File cached,File target){if(!valid(cached))return false;try{Files.copy(cached.toPath(),target.toPath(),StandardCopyOption.REPLACE_EXISTING);cached.setLastModified(System.currentTimeMillis());return true;}catch(IOException e){target.delete();return false;}}

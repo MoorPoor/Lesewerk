@@ -10,8 +10,8 @@ final class LocalModels {
  static final String[] IDS={"pocket-german-int8"};
  static final String[] LABELS={"Pocket TTS · Jürgen · Deutsch INT8 (Beta)"};
  static String archive(String id){return id;}
- final File root; private OfflineTts tts; private String active="";
- LocalModels(Context c){root=new File(c.getFilesDir(),"models");root.mkdirs();}
+ final File root; final File custom; private OfflineTts tts; private String active="";
+ LocalModels(Context c){root=new File(c.getFilesDir(),"models");root.mkdirs();custom=new File(c.getFilesDir(),"custom-voice.wav");}
  File dir(String id){return new File(root,archive(id));}
  boolean installed(String id){File d=dir(id);return new File(d,".complete").isFile()&&valid(d,id);}
  static boolean valid(File d,String id){if(!id.equals("pocket-german-int8"))return false;for(String n:new String[]{"lm_main.int8.onnx","lm_flow.int8.onnx","encoder.onnx","decoder.onnx","text_conditioner.onnx","vocab.json","token_scores.json","voices/juergen.wav"})if(!new File(d,n).isFile())return false;return true;}
@@ -36,11 +36,11 @@ final class LocalModels {
   if(!installed(id))throw new IOException("Modell fehlt");
   if(!id.equals(active)||tts==null||threads!=activeThreads){release();File d=dir(id);OfflineTtsPocketModelConfig p=new OfflineTtsPocketModelConfig();
   p.setVoiceEmbeddingCacheCapacity(8);p.setLmMain(new File(d,"lm_main.int8.onnx").getPath());p.setLmFlow(new File(d,"lm_flow.int8.onnx").getPath());p.setEncoder(new File(d,"encoder.onnx").getPath());p.setDecoder(new File(d,"decoder.onnx").getPath());p.setTextConditioner(new File(d,"text_conditioner.onnx").getPath());p.setVocabJson(new File(d,"vocab.json").getPath());p.setTokenScoresJson(new File(d,"token_scores.json").getPath());
-  WavReference w=WavReference.read(new File(d,"voices/juergen.wav"));reference=w.samples;referenceRate=w.rate;
+  WavReference w=WavReference.read(custom.isFile()?custom:new File(d,"voices/juergen.wav"));reference=w.samples;referenceRate=w.rate;
   OfflineTtsModelConfig m=new OfflineTtsModelConfig();m.setPocket(p);m.setNumThreads(threads);OfflineTtsConfig cfg=new OfflineTtsConfig();cfg.setModel(m);tts=new OfflineTts(null,cfg);active=id;activeThreads=threads;}
   GenerationConfig g=new GenerationConfig();g.setReferenceAudio(reference);g.setReferenceSampleRate(referenceRate);g.setSpeed(rate);g.setNumSteps(steps);
-  java.util.List<SpeechPacing.Part> parts=sentence<0?SpeechPacing.grouped(GermanSpeech.normalize(text),-sentence-1):SpeechPacing.parts(GermanSpeech.normalize(text),sentence,clause);
-  if(parts.isEmpty())throw new IOException("Leerer Text");
+  java.util.List<SpeechPacing.Part> parts=sentence<0?SpeechPacing.grouped(GermanSpeech.normalize(text),-sentence-1,clause,direction>0?160:240):SpeechPacing.parts(GermanSpeech.normalize(text),sentence,clause);
+  if(parts.isEmpty()||!GermanSpeech.normalize(text).matches("(?s).*\\p{L}.*")){try(SpeechPacing.Wav silent=new SpeechPacing.Wav(out,24000)){silent.silence(150);}return;}
   SpeechPacing.Wav wav=null;
   try {for(int i=0;i<parts.size();i++){SpeechPacing.Part part=parts.get(i);g.setSpeed(mood<0?ReadingDirection.speed(part.text,rate,direction):DirectorRuntime.speed(mood,rate,direction));GeneratedAudio audio=tts.generateWithConfig(part.text,g);float[] samples=audio.getSamples();if(samples.length==0)throw new IOException("Leere Audioausgabe");if(wav==null)wav=new SpeechPacing.Wav(out,audio.getSampleRate());if(wav.rate!=audio.getSampleRate())throw new IOException("Abweichende Abtastrate");wav.samples(samples);if(i+1<parts.size())wav.silence(mood<0?ReadingDirection.pause(part.text,part.pause,direction):DirectorRuntime.pause(mood,part.pause,direction));}}finally{if(wav!=null)wav.close();}
 
