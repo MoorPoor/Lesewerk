@@ -1,0 +1,15 @@
+package de.lesewerk.reader;
+import android.content.Context;
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+final class AudioCache {
+ static final long LIMIT=512L*1024*1024;
+ static File root(Context c){return new File(c.getFilesDir(),"speech-cache-v1");}
+ static File file(Context c,String book,int index,String model,float rate,int sp,int cp,int dr,boolean ai,File director)throws Exception {String key=BookMarks.id("0.6.8|"+book+"|"+index+"|"+model+"|"+rate+"|"+sp+"|"+cp+"|"+dr+"|"+ai+"|"+(ai?director.length():0)+"|"+(ai?director.lastModified():0));return new File(root(c),key+".wav");}
+ static boolean valid(File f){if(f.length()<=44)return false;try(RandomAccessFile r=new RandomAccessFile(f,"r")){return r.readInt()==0x52494646 && (r.skipBytes(4)==4) && r.readInt()==0x57415645;}catch(IOException e){return false;}}
+ static boolean restore(File cached,File target){if(!valid(cached))return false;try{Files.copy(cached.toPath(),target.toPath(),StandardCopyOption.REPLACE_EXISTING);cached.setLastModified(System.currentTimeMillis());return true;}catch(IOException e){target.delete();return false;}}
+ static boolean keep(File cached,File source){if(!valid(source)||source.length()>LIMIT)return false;File root=cached.getParentFile();root.mkdirs();File tmp=new File(root,cached.getName()+".tmp");try{Files.copy(source.toPath(),tmp.toPath(),StandardCopyOption.REPLACE_EXISTING);if(!tmp.renameTo(cached))return false;cached.setLastModified(System.currentTimeMillis());prune(root,cached);return true;}catch(IOException e){return false;}finally{tmp.delete();}}
+ static void prune(File root,File preserve){File[] all=root.listFiles((d,n)->n.endsWith(".wav"));if(all==null)return;long total=0;for(File f:all)total+=f.length();Arrays.sort(all,Comparator.comparingLong(File::lastModified));for(File f:all){if(total<=LIMIT)break;if(f.equals(preserve))continue;long n=f.length();if(f.delete())total-=n;}}
+ static void clear(Context c){File[] files=root(c).listFiles();if(files!=null)for(File f:files)f.delete();}
+}

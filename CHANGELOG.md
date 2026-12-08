@@ -1,3 +1,15 @@
+## 0.6.8
+
+- EPUB-Inhaltsverzeichnis (NAV/NCX), Kapitelnavigation, PDF-Lesezeichen (best effort), heuristische Überschriften für PDF/TXT.
+- Lokaler WAV-Cache (512 MB, älteste Dateien zuerst), Kapitel vorberechnen und Fortschritt anzeigen.
+- Vorausberechnung auf zwölf Abschnitte erweitert.
+
+## 0.6.7
+
+- Schnellstart nach einem fertigen Abschnitt und nach Pufferleerlauf.
+- Regie-Aufrufe reduziert, kürzere Kontexttexte.
+- Typografische Anführungszeichen für TTS bereinigt.
+
 ## 0.6.6
 
 - Experimentelle lokale Qwen-Regie via llama.cpp (ARM64), Kontextklassifikation für Tempo und Pausen.

@@ -9,3 +9,5 @@ Modelle können in der Modellverwaltung gelöscht werden. Die Android-Funktion z
 Diese Beschreibung ist auf den aktuellen Prototyp bezogen; keine abschließende rechtliche Datenschutzerklärung.
 
 Die Bibliothek speichert extrahierten Buchtext, Titel, Abschnittsposition und manuelle Lesezeichen lokal im privaten App-Speicher. Qwen analysiert Text lokal; eine Cloud-Anfrage ist dafür nicht vorgesehen.
+
+Der Audiocache speichert lokal erzeugte Sprachdateien im privaten App-Speicher (bis zu 512 MB). Er kann in den Einstellungen gelöscht werden.
