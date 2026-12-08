@@ -129,6 +129,7 @@ jobs:
           readelf -WV app/src/main/jniLibs/arm64-v8a/liblese_ort_hd.so > "$RUNNER_TEMP/hd-source-versions.txt"
           readelf -WV "$RUNNER_TEMP/hd-packaged.so" > "$RUNNER_TEMP/hd-apk-versions.txt"
           diff -u "$RUNNER_TEMP/hd-source-versions.txt" "$RUNNER_TEMP/hd-apk-versions.txt"
+          cmp app/src/main/jniLibs/arm64-v8a/liblese_ort_hd.so "$RUNNER_TEMP/hd-packaged.so"
       - name: Remove temporary key
         if: always()
         run: rm -f "$RUNNER_TEMP/lesewerk.p12" "$RUNNER_TEMP/aligned.apk"
