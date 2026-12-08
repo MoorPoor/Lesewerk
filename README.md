@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Hörbuchreader für Android · 0.7.3 · experimentelle Beta**
+**Offline-KI-Hörbuchreader für Android · 0.7.4 · experimentelle Beta**
 
 LESEWERK liest Bücher und Dokumente mit lokalen neuronalen Stimmen vor. Ziel ist eine natürliche, verständliche Hörbuchlesung ohne Cloud, Konto oder Abonnement.
 
@@ -12,6 +12,7 @@ Die Releases enthalten signierte APKs, sobald die jeweilige Version zur Veröffe
 
 - PDF mit Textschicht, DRM-freies EPUB und TXT.
 - Deutsche Pocket-TTS-Stimme Jürgen (INT8, ca. 120 MB Download), direkt in der App installierbar; alternativ Android-TTS.
+- Drei lokale Stimmarchiv-Plätze für eigene WAV-Referenzen; Jürgen bleibt die Standardstimme.
 - Eigene lokale WAV-Stimmreferenz (experimentell; nur mit Einwilligung).
 - Ein gemeinsamer Pausenregler mit einklappbaren Detailreglern; Tempo, Lautstärke und Sprachqualität. Häufige deutsche Abkürzungen werden vor dem Vorlesen ausgeschrieben.
 - Experimentelle lokale Regie mit Qwen3 0.6B (optional, ca. 397 MB); regelbasierte Alternative.
@@ -26,9 +27,15 @@ Android 8 oder neuer, ARM64. Lade `Lesewerk.apk` aus den Releases, öffne die Da
 
 Öffne ein Buch, wähle unter Einstellungen → Lesestimme Pocket TTS und lade die Stimme herunter. Teste die Hörprobe und drücke Lesen. Nach dem Download funktioniert die integrierte Stimme offline. Unter Inhalt kannst du Kapitel auswählen oder vorberechnen. Bereits früher importierte EPUBs einmal erneut öffnen, um das Inhaltsverzeichnis zu übernehmen. Die Hörposition wird abschnittsgenau gespeichert.
 
+## Inszenierung (experimentell)
+
+Unter Inhalt → Regieplan vorbereiten / ansehen kann Qwen das aktuelle Kapitel oder das ganze Buch abschnittsweise analysieren. Die Analyse läuft getrennt von der Wiedergabe, lässt sich abbrechen und fortsetzen. Fertige Abschnitte werden bei aktivierter Qwen-Regie wiederverwendet, auch bei einem RTF über 0,9. Die Analyse kann bei langen Büchern erheblich dauern. Sie bewertet fünf Stimmungen anhand kurzer Textausschnitte; keine vollständige Handlungs- oder Charakteranalyse. Geräuschideen sind bislang regelbasierte Vorschläge mit Abstand zwischen Ereignissen, keine erzeugten oder abgespielten Geräusche.
+
+Unter Lesestimme → Stimmarchiv kannst du eine zuvor importierte eigene WAV-Referenz in einem von drei Plätzen speichern und später aktivieren. Vor dem Wechsel zu Jürgen eine eigene Aufnahme bei Bedarf im Archiv sichern.
+
 ## Leistung und Hintergrundbetrieb
 
-Unter Leistung kannst du 1, 2 oder 5 Generierungsschritte wählen. Weniger Schritte können die Generierung beschleunigen, aber die Sprachqualität verändern. Die Anzeige RTF beschreibt das Verhältnis von Berechnungszeit zu Audiolänge: unter 1 bedeutet schneller als Echtzeit. Bei langsamer Generierung wird die Qwen-Regie während der Live-Lesung zugunsten der Regelregie ausgesetzt. Für vorberechnete Kapitel kann sie weiterhin verwendet werden.
+Unter Leistung kannst du 1, 2 oder 5 Generierungsschritte wählen. Weniger Schritte können die Generierung beschleunigen, aber die Sprachqualität verändern. Die Anzeige RTF beschreibt das Verhältnis von Berechnungszeit zu Audiolänge: unter 1 bedeutet schneller als Echtzeit. Ohne gespeicherten Regieplan wird bei langsamer Generierung die Qwen-Regie während der Live-Lesung zugunsten der Regelregie ausgesetzt. Für vorberechnete Kapitel kann sie weiterhin verwendet werden.
 
 Die Vorausberechnung läuft während der Wiedergabe. Ist die Synthese dauerhaft langsamer als Echtzeit, kann der Puffer allein Aussetzer nicht verhindern. Kapitel vorberechnen oder Android-TTS verwenden kann dann helfen.
 

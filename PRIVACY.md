@@ -13,3 +13,5 @@ Die Bibliothek speichert extrahierten Buchtext, Titel, Abschnittsposition und ma
 Der Audiocache speichert lokal erzeugte Sprachdateien im privaten App-Speicher (bis zu 512 MB). Er kann in den Einstellungen gelöscht werden.
 
 Importierte WAV-Stimmreferenzen bleiben im privaten App-Speicher; es erfolgt kein Upload.
+
+Regiepläne und archivierte WAV-Stimmreferenzen werden lokal im privaten App-Speicher gespeichert. Die Buchanalyse sendet keinen Text an einen Server.

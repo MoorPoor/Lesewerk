@@ -1,3 +1,9 @@
+## 0.7.4
+- Lokaler, fortsetzbarer Qwen-Regieplan pro Buch oder Kapitel, getrennt von Sprachsynthese.
+- Gespeicherte Stimmungen bei Wiedergabe und Kapitelvorbereitung nutzen; getrennte Cache-Schlüssel.
+- Regelbasierte, sparsame Geräuschideen als Vorschau; noch keine Wiedergabe.
+- Drei Stimmarchiv-Plätze für eigene WAV-Referenzen.
+
 ## 0.7.3
 - Gemeinsamer Pausenregler und einklappbare Detail- und Leistungseinstellungen.
 - Tempo der integrierten Stimme direkt bei der Wiedergabe; Regie relativ zum Grundtempo.
