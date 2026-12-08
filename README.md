@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Hörbuchreader für Android · 0.7.8 · experimentelle Beta**
+**Offline-KI-Hörbuchreader für Android · 0.7.9 · experimentelle Beta**
 
 LESEWERK liest Bücher und Dokumente mit lokalen neuronalen Stimmen vor. Ziel ist eine natürliche, verständliche Hörbuchlesung ohne Cloud, Konto oder Abonnement.
 
@@ -17,7 +17,7 @@ Die Releases enthalten signierte APKs, sobald die jeweilige Version zur Veröffe
 - Deutsche Pocket-TTS-Stimme Jürgen (INT8, ca. 120 MB Download), direkt in der App installierbar; alternativ Android-TTS.
 - Fünf zusätzliche fertige Stimmreferenzen (Alba in drei Varianten, Estelle, Fabien), direkt aus der App ladbar. Experimentelle deutsche Aussprache mit dem bestehenden Pocket-TTS-Modell. Auswahl pro Buch.
 - Ein gemeinsamer Pausenregler mit einklappbaren Detailreglern; Tempo, Lautstärke und Sprachqualität. Häufige deutsche Abkürzungen werden vor dem Vorlesen ausgeschrieben.
-- Experimentelle lokale Regie mit Qwen3 0.6B (optional, ca. 397 MB); regelbasierte Alternative.
+- Experimentelle lokale Regie mit Qwen3 0.6B (optional, ca. 397 MB); regelbasierte Alternative. Automatische Regie-Voranalyse bei ausreichendem Audiopuffer bzw. erlaubter Vorbereitung in Pause; manuelle Analyse weiterhin möglich.
 - Bibliothek, automatische Hörposition pro Buch, manuelle Lesezeichen und Kapitelübersicht.
 - WAV-Cache 512 MB bis 10 GB; einzelne Kapitel vorberechnen und erneut anhören.
 - Vordergrunddienst für Wiedergabe und Vorausberechnung bei ausgeschaltetem Bildschirm (experimentell).

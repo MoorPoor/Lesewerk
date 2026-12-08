@@ -1,3 +1,9 @@
+## 0.7.9
+
+- Automatische inkrementelle Qwen-Regie für kommende, noch nicht vorberechnete Abschnitte bei ausreichendem Wiedergabepuffer oder erlaubter Pausenvorbereitung.
+- Keine Qwen-Inferenz mehr im unmittelbaren Live-Audiopfad; vorhandene Regiepläne werden genutzt.
+- Bei knappen Ressourcen bleibt Regelregie aktiv. Keine neue Modelllaufzeit.
+
 ## 0.7.8
 
 - Fertige Pocket-TTS-Stimmreferenzen direkt herunterladen; Auswahl pro Buch.
