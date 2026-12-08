@@ -46,13 +46,16 @@
 #include <onnxruntime_cxx_api.h>
 #include <dlfcn.h>
 #include <stdexcept>
+static const OrtApiBase* hd_ort_base = nullptr;
 static void init_hd_ort() {
     static const bool initialized = [] {
         void* lib = dlopen("liblesewerk_ort_hd.so", RTLD_NOW | RTLD_LOCAL);
         if (!lib) throw std::runtime_error(dlerror());
         auto get = reinterpret_cast<const OrtApiBase* (ORT_API_CALL*)()>(dlsym(lib, "OrtGetApiBase"));
         if (!get) throw std::runtime_error("HD ORT API missing");
-        const OrtApi* api = get()->GetApi(ORT_API_VERSION);
+        hd_ort_base = get();
+        if (!hd_ort_base) throw std::runtime_error("HD ORT API base missing");
+        const OrtApi* api = hd_ort_base->GetApi(ORT_API_VERSION);
         if (!api) throw std::runtime_error("HD ORT API version mismatch");
         Ort::InitApi(api); return true;
     }();
@@ -1458,7 +1461,7 @@ public:
         
         if (cfg_.verbose) {
             std::cout << "\n========== ONNX RUNTIME INFO ==========\n";
-            std::cout << "  ORT Version: " << OrtGetApiBase()->GetVersionString() << "\n";
+            std::cout << "  ORT Version: " << hd_ort_base->GetVersionString() << "\n";
             std::cout << "  Thread budget: " << total << " (AR: " << threads_ar 
                       << ", decoder: " << threads_dec << ", full: " << threads_full << ")\n";
             auto providers = Ort::GetAvailableProviders();

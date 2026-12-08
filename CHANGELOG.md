@@ -1,3 +1,8 @@
+# 0.8.2 – HD-Linker-Korrektur
+
+- Versionsabfrage verwendet dieselbe dynamisch geladene ONNX-API wie die HD-Engine; kein direkter OrtGetApiBase-Link mehr.
+- Workflow und Signierung unverändert. Android-Build ausstehend.
+
 # 0.8.1 – HD-Build-Korrektur
 
 - Explizite Prüfung der ONNX-1.20-Header und Bibliothek vor Gradle und in CMake.
