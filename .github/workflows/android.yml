@@ -11,8 +11,8 @@ on:
         description: "Signierte APK als Release veröffentlichen"
         type: boolean
         default: false
-      license_reviewed:
-        description: "Lizenzprüfung und korrespondierender Quellcode vollständig"
+      publish_acknowledged:
+        description: "Lizenzhinweise und offene Punkte gelesen; Veröffentlichung verantworten"
         type: boolean
         default: false
 permissions:
@@ -85,6 +85,14 @@ jobs:
           curl -fL --retry 3 https://github.com/ggml-org/llama.cpp/archive/refs/tags/b6000.tar.gz -o "$RUNNER_TEMP/llama-notices.tar.gz"
           tar -xzf "$RUNNER_TEMP/llama-notices.tar.gz" -C "$RUNNER_TEMP" llama.cpp-b6000/licenses
           cp "$RUNNER_TEMP"/llama.cpp-b6000/licenses/* "$L/"
+      - name: Supplement Java dependency licenses
+        run: |
+          set -euo pipefail
+          L=app/src/main/assets/licenses
+          curl -fL --retry 3 https://raw.githubusercontent.com/TomRoush/PdfBox-Android/v2.0.27.0/LICENSE.txt -o "$L/PDFBox-Android-LICENSE.txt"
+          curl -fL --retry 3 https://raw.githubusercontent.com/TomRoush/PdfBox-Android/v2.0.27.0/NOTICE.txt -o "$L/PDFBox-Android-NOTICE.txt"
+          curl -fL --retry 3 https://raw.githubusercontent.com/JetBrains/kotlin/v2.1.20/license/LICENSE.txt -o "$L/Kotlin-LICENSE.txt"
+          curl -fL --retry 3 https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.6.4/LICENSE.txt -o "$L/Kotlinx-Coroutines-LICENSE.txt"
       - name: Build unsigned APK
         run: gradle --no-daemon --stacktrace :app:assembleRelease
       - name: Align and sign APK
@@ -121,16 +129,4 @@ jobs:
           python3 scripts/collect_notices.py release-review/notices app/libs/sherpa-onnx-2.0.1.aar Lesewerk.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Lesewerk-Release-Review
-          path: release-review/
-          if-no-files-found: error
-      - name: Publish signed release
-        if: github.event_name == 'workflow_dispatch' && inputs.publish && inputs.license_reviewed && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          VERSION=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)
-          test -n "$VERSION"
-          tar -czf Lesewerk-release-review.tar.gz release-review
-          gh release create "v$VERSION" Lesewerk.apk Lesewerk-release-review.tar.gz --target "$GITHUB_SHA" --title "LESEWERK $VERSION" --notes-file CHANGELOG.md
 
