@@ -1,25 +1,54 @@
 #!/usr/bin/env python3
-"""Original procedural sound sketches, not recordings or AI generated. Requires numpy, scipy, ffmpeg."""
-import numpy as np
-from scipy.signal import butter,sosfilt
-import subprocess, pathlib
-R=24000; rng=np.random.default_rng(75)
-out=pathlib.Path(__file__).resolve().parents[1]/'app/src/main/assets/sounds';out.mkdir(parents=True,exist_ok=True)
-def noise(t,lo,hi):
- return sosfilt(butter(2,[lo,hi],fs=R,btype='bandpass',output='sos'),rng.normal(size=len(t)))
-def pulse(t,at,d):
- x=np.maximum(0,(t-at)/d);return np.where(t>=at,np.exp(-x)*np.minimum(1,x*15),0)
-def chirp(t,at,d,f,fall):
- x=np.clip(t-at,0,d);return np.sin(2*np.pi*(f*x+fall*x*x/(2*d)))*np.sin(np.pi*x/d)**2
-for name,d in [('sea',9),('rain',8),('wind',8),('thunder',6),('gulls',6),('rigging',5),('whale',4),('steps',5)]:
- t=np.arange(R*d)/R
- if name=='sea': x=noise(t,100,3200)*(.2+.8*np.sin(2*np.pi*.17*t)**4)+noise(t,40,400)*.7
- elif name=='rain': x=noise(t,700,7000)*.6+noise(t,100,800)*.25
- elif name=='wind': x=noise(t,75,750)*(.45+.35*np.sin(2*np.pi*.29*t)+.18*np.sin(2*np.pi*.61*t))
- elif name=='thunder': x=noise(t,25,240)*sum(pulse(t,a,.9) for a in [.5,.8,1.3,2.1])
- elif name=='gulls': x=sum(chirp(t,a,.55,850,-350)+.25*chirp(t,a,.55,1700,-700) for a in [.5,1.25,3.3,4.0])+noise(t,300,1500)*.035
- elif name=='rigging': x=sum((chirp(t,a,.8,210,-85)+.3*chirp(t,a,.8,480,150))*0.3+noise(t,150,1800)*pulse(t,a,.2) for a in [.4,1.6,3.1])
- elif name=='whale': x=noise(t,350,3800)*pulse(t,.4,.45)+noise(t,60,350)*pulse(t,.4,.6)*.8
- else: x=sum((noise(t,100,1400)+.4*np.sin(2*np.pi*90*t))*pulse(t,a,.075)*(1 if j%2==0 else .6) for j,a in enumerate([.35,.86,1.65,2.16,2.95,3.46,4.25]))
- x*=np.minimum(1,t/.35)*np.minimum(1,(d-t)/.55);x=x/max(np.max(np.abs(x)),1e-8)*.65
- subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','f32le','-ar',str(R),'-ac','1','-i','-','-c:a','libvorbis','-q:a','3',str(out/(name+'.ogg'))],input=x.astype('<f4').tobytes(),check=True)
+"""Optional desktop helper; weights are downloaded by the upstream library."""
+import argparse
+from pathlib import Path
+
+PROMPTS = {
+    'sea': 'Natural distant ocean waves against a wooden sailing ship, no voices or music',
+    'rain': 'Gentle natural rainfall on wooden deck, no voices or music',
+    'wind': 'Wind through sails, soft distant gusts, no voices or music',
+    'thunder': 'One distant rolling thunderclap, natural decay, no music',
+    'gulls': 'Distant seagull calls over open sea, no voices or music',
+    'rigging': 'Old sailing ship rigging and wooden ropes creaking irregularly, no music',
+    'whale': 'Single distant whale exhalation and water spray, realistic, no music',
+    'steps': 'Uneven footsteps on wooden deck, alternating wooden peg leg knock and boot, no voices or music',
+}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--cue', choices=['all', *PROMPTS], default='all')
+    parser.add_argument('--prompt', help='Override prompt for a single cue')
+    parser.add_argument('--out', type=Path, default=Path('generated-sounds'))
+    parser.add_argument('--seconds', type=int, choices=range(1,12), default=8)
+    parser.add_argument('--device', choices=['auto','cpu','cuda'], default='auto')
+    args = parser.parse_args()
+    if args.prompt and args.cue == 'all':
+        parser.error('--prompt requires one --cue')
+    import torch
+    import wave
+    from stable_audio_tools import get_pretrained_model
+    from stable_audio_tools.inference.generation import generate_diffusion_cond
+    device = ('cuda' if torch.cuda.is_available() else 'cpu') if args.device == 'auto' else args.device
+    model, config = get_pretrained_model('stabilityai/stable-audio-open-small')
+    model = model.to(device).eval()
+    sr = int(config['sample_rate'])
+    args.out.mkdir(parents=True, exist_ok=True)
+    for cue in (PROMPTS if args.cue == 'all' else [args.cue]):
+        print('Generating', cue, flush=True)
+        with torch.inference_mode():
+            audio = generate_diffusion_cond(model, steps=8, cfg_scale=1.0,
+                conditioning=[{'prompt': args.prompt or PROMPTS[cue], 'seconds_total': args.seconds}],
+                sample_size=config['sample_size'], sampler_type='pingpong', device=device)[0]
+        audio = audio.float().cpu()[:, :sr*args.seconds]
+        audio = (audio / audio.abs().max().clamp_min(1e-8) * 0.75).clamp(-1,1)
+        fade = min(sr//10, audio.shape[-1]//2)
+        if fade:
+            ramp = torch.linspace(0,1,fade)
+            audio[:,:fade] *= ramp
+            audio[:,-fade:] *= ramp.flip(0)
+        pcm = (audio.T.contiguous()*32767).to(torch.int16).numpy().astype('<i2').tobytes()
+        with wave.open(str(args.out / (cue+'.wav')), 'wb') as f:
+            f.setnchannels(audio.shape[0]); f.setsampwidth(2); f.setframerate(sr); f.writeframes(pcm)
+
+if __name__ == '__main__':
+    main()

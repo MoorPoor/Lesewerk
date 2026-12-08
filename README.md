@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Hörbuchreader für Android · 0.7.6 · experimentelle Beta**
+**Offline-KI-Hörbuchreader für Android · 0.7.7 · experimentelle Beta**
 
 LESEWERK liest Bücher und Dokumente mit lokalen neuronalen Stimmen vor. Ziel ist eine natürliche, verständliche Hörbuchlesung ohne Cloud, Konto oder Abonnement.
 
@@ -62,3 +62,6 @@ LESEWERK source: [GNU GPL v3](LICENSE). Pocket TTS by Kyutai, ONNX export by Duf
 Das Tempo der integrierten Stimme wird bei der Wiedergabe mit Tonhöhenkorrektur eingestellt. Im Schnellmodus gelten künstliche Satzpausen zwischen Gruppen; für exakte Pausen den Schnellmodus ausschalten. Die Buchanalyse mit individuellen Geräuschen ist geplant, noch nicht enthalten.
 
 Integrated voice playback uses pitch-preserving speed control. Fast mode inserts pauses between sentence groups; disable it for precise sentence pauses. Book-wide sound planning is not yet implemented.
+
+### Eigene Geräusche (0.7.7)
+Unter Einstellungen → Atmosphäre → Geräuschbibliothek einen Klang auswählen und eine kurze Audiodatei (0,1–30 Sekunden, bis 16 MB) für das aktuelle Buch oder global importieren. Buchbezogene Klänge haben Vorrang. Die englischen Generierungsprompts lassen sich teilen. Die Wiedergabe und Auswahl erfolgen offline; es wird kein Audio-KI-Modell in Android ausgeführt. Optional können KI-generierte WAV-Dateien von einem Rechner importiert werden.

@@ -15,3 +15,5 @@ Der Audiocache speichert lokal erzeugte Sprachdateien im privaten App-Speicher (
 Importierte WAV-Stimmreferenzen bleiben im privaten App-Speicher; es erfolgt kein Upload.
 
 Regiepläne und archivierte WAV-Stimmreferenzen werden lokal im privaten App-Speicher gespeichert. Die Buchanalyse sendet keinen Text an einen Server.
+
+Eigene Geräuschdateien werden lokal im privaten App-Speicher gespeichert. Die Funktion zum Teilen der Generierungsprompts öffnet den Android-Teiledialog; es werden nur vorgefertigte englische Prompts, kein Buchtext, übergeben. Der optionale Desktop-Generator lädt separat Modellgewichte herunter.

@@ -1,3 +1,7 @@
+## 0.7.7
+- Eigene kurze Geräusche je Buch oder global importieren, probehören und entfernen.
+- Englische Audio-KI-Prompts teilen; optionaler lokaler Desktop-Generator. Keine integrierte Audio-KI.
+
 ## 0.7.6
 - Automatische, inkrementelle Audiovorausberechnung mit Vorrang für die Wiedergabewarteschlange.
 - Einstellbare Kapitelziele, Cache-Grenze, Akkuschwelle und Vorbereitung bei Pause.
