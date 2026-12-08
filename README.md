@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Hörbuchreader für Android · 0.7.7 · experimentelle Beta**
+**Offline-KI-Hörbuchreader für Android · 0.7.8 · experimentelle Beta**
 
 LESEWERK liest Bücher und Dokumente mit lokalen neuronalen Stimmen vor. Ziel ist eine natürliche, verständliche Hörbuchlesung ohne Cloud, Konto oder Abonnement.
 
@@ -11,12 +11,11 @@ Die Releases enthalten signierte APKs, sobald die jeweilige Version zur Veröffe
 
 ## Funktionen
 
-- Optionale, sparsame Geräuschinszenierung mit acht lokal mitgelieferten synthetischen Testgeräuschen; getrennte Lautstärke und Dichte, standardmäßig aus. Keine Audio-KI erforderlich.
+- Geräuschinszenierung vorübergehend deaktiviert, bis eine überzeugende automatische Lösung direkt auf Android verfügbar ist.
 
 - PDF mit Textschicht, DRM-freies EPUB und TXT.
 - Deutsche Pocket-TTS-Stimme Jürgen (INT8, ca. 120 MB Download), direkt in der App installierbar; alternativ Android-TTS.
-- Drei lokale Stimmarchiv-Plätze für eigene WAV-Referenzen; Jürgen bleibt die Standardstimme.
-- Eigene lokale WAV-Stimmreferenz (experimentell; nur mit Einwilligung).
+- Fünf zusätzliche fertige Stimmreferenzen (Alba in drei Varianten, Estelle, Fabien), direkt aus der App ladbar. Experimentelle deutsche Aussprache mit dem bestehenden Pocket-TTS-Modell. Auswahl pro Buch.
 - Ein gemeinsamer Pausenregler mit einklappbaren Detailreglern; Tempo, Lautstärke und Sprachqualität. Häufige deutsche Abkürzungen werden vor dem Vorlesen ausgeschrieben.
 - Experimentelle lokale Regie mit Qwen3 0.6B (optional, ca. 397 MB); regelbasierte Alternative.
 - Bibliothek, automatische Hörposition pro Buch, manuelle Lesezeichen und Kapitelübersicht.
@@ -32,9 +31,9 @@ Android 8 oder neuer, ARM64. Lade `Lesewerk.apk` aus den Releases, öffne die Da
 
 ## Inszenierung (experimentell)
 
-Unter Inhalt → Regieplan vorbereiten / ansehen kann Qwen das aktuelle Kapitel oder das ganze Buch abschnittsweise analysieren. Die Analyse läuft getrennt von der Wiedergabe, lässt sich abbrechen und fortsetzen. Fertige Abschnitte werden bei aktivierter Qwen-Regie wiederverwendet, auch bei einem RTF über 0,9. Die Analyse kann bei langen Büchern erheblich dauern. Sie bewertet fünf Stimmungen anhand kurzer Textausschnitte; keine vollständige Handlungs- oder Charakteranalyse. Geräuschideen sind regelbasierte Vorschläge; optionale synthetische Testgeräusche werden mit Abstand zwischen Ereignissen abgespielt. Individuelle KI-Geräusche sind noch nicht verfügbar.
+Unter Inhalt → Regieplan vorbereiten / ansehen kann Qwen das aktuelle Kapitel oder das ganze Buch abschnittsweise analysieren. Die Analyse läuft getrennt von der Wiedergabe, lässt sich abbrechen und fortsetzen. Fertige Abschnitte werden bei aktivierter Qwen-Regie wiederverwendet, auch bei einem RTF über 0,9. Die Analyse kann bei langen Büchern erheblich dauern. Sie bewertet fünf Stimmungen anhand kurzer Textausschnitte; keine vollständige Handlungs- oder Charakteranalyse. Geräuschplanung bleibt intern erhalten, die Wiedergabe synthetischer Testgeräusche ist deaktiviert.
 
-Unter Lesestimme → Stimmarchiv kannst du eine zuvor importierte eigene WAV-Referenz in einem von drei Plätzen speichern und später aktivieren. Vor dem Wechsel zu Jürgen eine eigene Aufnahme bei Bedarf im Archiv sichern.
+Unter Einstellungen → Lesestimme → Erzähler kannst du eine fertige Stimme auswählen. Fehlende Referenzen werden automatisch heruntergeladen. Mit der Hörprobe vergleichst du die Stimmen anhand desselben Textes. Bereits importierte eigene Referenzen bleiben gespeichert.
 
 ## Leistung und Hintergrundbetrieb
 
@@ -63,5 +62,3 @@ Das Tempo der integrierten Stimme wird bei der Wiedergabe mit Tonhöhenkorrektur
 
 Integrated voice playback uses pitch-preserving speed control. Fast mode inserts pauses between sentence groups; disable it for precise sentence pauses. Book-wide sound planning is not yet implemented.
 
-### Eigene Geräusche (0.7.7)
-Unter Einstellungen → Atmosphäre → Geräuschbibliothek einen Klang auswählen und eine kurze Audiodatei (0,1–30 Sekunden, bis 16 MB) für das aktuelle Buch oder global importieren. Buchbezogene Klänge haben Vorrang. Die englischen Generierungsprompts lassen sich teilen. Die Wiedergabe und Auswahl erfolgen offline; es wird kein Audio-KI-Modell in Android ausgeführt. Optional können KI-generierte WAV-Dateien von einem Rechner importiert werden.

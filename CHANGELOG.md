@@ -1,3 +1,10 @@
+## 0.7.8
+
+- Fertige Pocket-TTS-Stimmreferenzen direkt herunterladen; Auswahl pro Buch.
+- Experimentell: Alba (drei Varianten), Estelle, Fabien.
+- Synthetische Geräusche und manueller Klangimport aus der Bedienung entfernt; bestehende Daten bleiben erhalten.
+- Keine neue native Laufzeit oder Signierungsänderung.
+
 ## 0.7.7
 - Eigene kurze Geräusche je Buch oder global importieren, probehören und entfernen.
 - Englische Audio-KI-Prompts teilen; optionaler lokaler Desktop-Generator. Keine integrierte Audio-KI.

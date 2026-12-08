@@ -25,3 +25,11 @@ Qwen3-0.6B Q4_K_M, quantisiert durch Unsloth: https://huggingface.co/unsloth/Qwe
 
 ### Optionaler Desktop-Generator (nicht in der APK)
 Stable Audio Open Small: Stability AI Community License, zugangsbeschränkt; https://huggingface.co/stabilityai/stable-audio-open-small . Keine Gewichte werden mit LESEWERK verteilt. Nutzer müssen die Modellbedingungen und Nutzungsrechte ihrer importierten Klänge beachten.
+
+## Fertige Stimmreferenzen (0.7.8)
+
+Quelle: https://huggingface.co/kyutai/tts-voices (Modellkarte und dateispezifische Hinweise). Die Referenzen werden auf Wunsch direkt vom Originalanbieter geladen und nicht mit der APK verteilt.
+
+- Alba MacKenna, voice acted recordings: `alba-mackenna/casual.wav`, `a-moment-by.wav`, `announcer.wav`; CC BY 4.0 laut Sammlung. https://creativecommons.org/licenses/by/4.0/
+- Estelle (`unmute-prod-website/developpeuse-3.wav`) und Fabien (`unmute-prod-website/fabieng-enhanced-v2.wav`): Kyutai, CC0 laut Pocket-ONNX-Modellkarte. https://creativecommons.org/publicdomain/zero/1.0/
+- LESEWERK nutzt die Referenzen zur lokalen Sprachkonditionierung; maximal 20 Sekunden der Aufnahme werden verwendet. Die Qualität der deutschen Aussprache ist experimentell.
