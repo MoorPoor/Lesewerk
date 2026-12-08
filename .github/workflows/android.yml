@@ -74,6 +74,22 @@ jobs:
           name: Lesewerk-APK
           path: Lesewerk.apk
           if-no-files-found: error
+      - name: Collect release review evidence
+        run: |
+          set -euo pipefail
+          mkdir -p release-review/notices
+          gradle --no-daemon :app:dependencies --configuration releaseRuntimeClasspath > release-review/gradle-dependencies.txt
+          unzip -Z1 app/libs/sherpa-onnx-2.0.1.aar > release-review/aar-entries.txt
+          unzip -Z1 Lesewerk.apk > release-review/apk-entries.txt
+          sha256sum Lesewerk.apk app/libs/sherpa-onnx-2.0.1.aar > release-review/checksums.txt
+          git rev-parse HEAD > release-review/source-commit.txt
+          cp LICENSE THIRD_PARTY_LICENSES.md MODEL_LICENSES.md RELEASE_REVIEW.md release-review/
+          python3 scripts/collect_notices.py release-review/notices app/libs/sherpa-onnx-2.0.1.aar Lesewerk.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lesewerk-Release-Review
+          path: release-review/
+          if-no-files-found: error
       - name: Publish signed release
         if: github.event_name == 'workflow_dispatch' && inputs.publish && inputs.license_reviewed && github.ref == 'refs/heads/main'
         env:
@@ -81,5 +97,6 @@ jobs:
         run: |
           VERSION=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)
           test -n "$VERSION"
-          gh release create "v$VERSION" Lesewerk.apk --target "$GITHUB_SHA" --title "LESEWERK $VERSION" --notes-file CHANGELOG.md
+          tar -czf Lesewerk-release-review.tar.gz release-review
+          gh release create "v$VERSION" Lesewerk.apk Lesewerk-release-review.tar.gz --target "$GITHUB_SHA" --title "LESEWERK $VERSION" --notes-file CHANGELOG.md
 
