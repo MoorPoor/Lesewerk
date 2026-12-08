@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Hörbuchreader für Android · 0.8.5 · experimentelle Beta**
+**Offline-KI-Hörbuchreader für Android · 0.8.6 · experimentelle Beta**
 
 Neu / New: optional German 24-layer INT8 (HD) and FP32 (STUDIO) models. Experimental, not yet validated on device. STANDARD remains available.
 

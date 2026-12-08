@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Rename only the existing ELF SONAME string, without relocating any ELF data."""
+import difflib
+import re
 import struct
 import subprocess
 import sys
@@ -30,14 +32,34 @@ def rename(source, destination):
     if soname+len(OLD)+1 > size or data[offset:offset+len(OLD)+1] != OLD+b'\0':
         raise ValueError('Unexpected original SONAME')
     result = data[:offset]+NEW+data[offset+len(OLD):]
-    destination.write_bytes(result)
+    # Do not publish a candidate until all checks pass. The ELF base version
+    # definition can share its string with DT_SONAME; that is the only allowed
+    # version-table change. In particular, never accept changed verneed names.
+    candidate = destination.with_suffix('.tmp')
+    candidate.write_bytes(result)
     def readelf(flag, path):
-        return subprocess.check_output(['readelf', '-W', flag, str(path)], text=True)
-    if readelf('-V', source) != readelf('-V', destination):
-        raise ValueError('ELF symbol-version information changed')
-    if readelf('-d', source).replace(OLD.decode(), NEW.decode()) != readelf('-d', destination):
-        raise ValueError('Unexpected change to ELF dynamic table')
-    print(f'HD SONAME verified: {NEW.decode()} (version tables unchanged)')
+        return subprocess.check_output(['readelf', '-W', flag, str(path)], text=True, env={**__import__('os').environ, 'LC_ALL':'C'})
+    def require_equal(expected, actual, label):
+        if expected != actual:
+            print(''.join(difflib.unified_diff(expected.splitlines(True), actual.splitlines(True), fromfile='expected', tofile='actual')), file=sys.stderr)
+            raise ValueError(label)
+    try:
+        old_versions = readelf('-V', source)
+        # Only the BASE definition (not dependencies or public symbol versions)
+        # is allowed to reflect the new SONAME.
+        expected = ''.join(line.replace('Name: '+OLD.decode(), 'Name: '+NEW.decode()) if re.search(r'Flags:\s+BASE\s+Index:\s+1\b', line) else line for line in old_versions.splitlines(True))
+        require_equal(expected, readelf('-V', candidate), 'Unexpected ELF symbol-version change')
+        old_dynamic = readelf('-d', source)
+        expected_dynamic = ''.join(line.replace(OLD.decode(), NEW.decode()) if '(SONAME)' in line else line for line in old_dynamic.splitlines(True))
+        require_equal(expected_dynamic, readelf('-d', candidate), 'Unexpected change to ELF dynamic table')
+        needed = set(re.findall(r'\(NEEDED\).*?\[([^]]+)\]', old_dynamic))
+        for name in re.findall(r'File:\s+(\S+)\s+Cnt:', old_versions):
+            if name not in needed:
+                raise ValueError(f'Original ELF version dependency {name!r} absent from DT_NEEDED')
+        candidate.replace(destination)
+    finally:
+        candidate.unlink(missing_ok=True)
+    print(f'HD SONAME verified: {NEW.decode()} (version needs unchanged; only BASE name may change)')
 
 if __name__ == '__main__':
     rename(Path(sys.argv[1]), Path(sys.argv[2]))

@@ -1,3 +1,9 @@
+## 0.8.6 (experimental)
+
+- Permit only the expected ELF BASE version name change when it shares DT_SONAME; reject any other version change with a detailed diff.
+- Preserve the HD runtime binary during APK packaging and check byte identity in CI.
+- Android build and playback pending.
+
 ## 0.8.5 (experimental)
 
 - Rename HD ONNX SONAME in place, without patchelf or relocation of ELF metadata.
