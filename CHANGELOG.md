@@ -1,3 +1,8 @@
+## 0.7.2
+- Release documentation and improved collection of third-party notices.
+- ONNX Runtime package checksum and ARM64 binary comparison during CI.
+- No changes to speech synthesis, playback, signing or saved data.
+
 ## 0.7.1
 
 - Deutsche ausgeschriebene Datumsangaben und Bereinigung von Klammern/Sonderzeichen.

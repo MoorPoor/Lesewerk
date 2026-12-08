@@ -12,7 +12,7 @@ for src in map(pathlib.Path, sys.argv[2:]):
                 name = pathlib.PurePosixPath(item.filename).name
                 if item.is_dir() or item.file_size > 8 * 1024 * 1024:
                     continue
-                if any(k in name.lower() for k in ('license', 'licence', 'notice', 'copyright', 'copying')):
+                if not name.lower().endswith(('.class', '.so', '.dex', '.o', '.a', '.kotlin_metadata')) and any(k in name.lower() for k in ('license', 'licence', 'notice', 'copyright', 'copying')):
                     target = out / (prefix + '-' + str(i) + '-' + name)
                     target.write_bytes(archive.read(item))
                 elif name.endswith('.jar'):

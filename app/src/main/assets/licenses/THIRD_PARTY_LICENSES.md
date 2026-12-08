@@ -24,3 +24,9 @@ Die Entfernung von eSpeak NG und Piper-Phonemize ist für 2.x upstream dokumenti
 
 ## Resolved runtime inventory (0.6.9 review)
 Bouncy Castle bcprov, bcpkix, bcutil 1.72 (Bouncy Castle license); Commons Codec 1.17.1, Commons IO 2.16.1, Commons Lang 3.16.0 (Apache-2.0); JetBrains annotations 13.0 and kotlinx coroutines 1.6.4 (Apache-2.0); AndroidX core, annotation, collection, concurrent, interpolator, lifecycle, arch core, profileinstaller, startup, tracing, versionedparcelable (Apache-2.0); Guava listenablefuture 1.0 (Apache-2.0). Native ONNX Runtime (MIT project, exact version and third-party notices pending). See resolved dependency report for exact versions.
+
+## 0.7.2 native runtime evidence
+
+The Sherpa v2.0.1 ARM64 shared-runtime CMake configuration identifies the supplier archive `onnxruntime-android-1.28.2.zip` (SHA-256 `01518867f78241138b6aa25925802e843a4fa9085af8d303d49e35bbb52aff4d`). CI downloads it, verifies its checksum, compares the ARM64 runtime byte-for-byte by SHA-256 with the AAR, and extracts available notices. It also packages upstream ONNX Runtime license and third-party notices, with the selected reference recorded. Upstream reference texts do not establish the exact supplier source revision or complete native dependency inventory. Bouncy Castle 1.72 license and llama.cpp b6000 bundled notices are collected separately.
+
+Sources: https://github.com/csukuangfj/onnxruntime-libs/tree/v1.28.2 ; https://github.com/microsoft/onnxruntime ; https://github.com/bcgit/bc-java/tree/r1rv72 .

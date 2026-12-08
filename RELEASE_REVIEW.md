@@ -10,3 +10,6 @@ The GPLv3 application source and build scripts are included. Do not mark license
 
 ## 0.7.0
 The review artifact additionally includes resolved archive notices, upstream source snapshots and the app source. These do not prove exact native build provenance. ONNX Runtime and statically linked dependency versions and notices remain to be verified; do not mark the review complete before that.
+
+## 0.7.2
+CI verifies the supplier archive against the hash from Sherpa's ARM64 shared-library CMake file and compares the embedded runtime to the AAR. See `notices/ONNX-binary-provenance.txt` and `notices/ONNX-upstream-reference.txt`. A binary match is not proof of source provenance. Review the supplier notices, upstream reference texts and native dependency inventory before confirming the existing manual release gate. No automatic legal certification is made. The regular GitHub release (not a prerelease) is necessary for the existing `/releases/latest` updater.

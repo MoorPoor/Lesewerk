@@ -1,12 +1,12 @@
 # LESEWERK
 
-**Offline-KI-Hörbuchreader für Android · 0.7.1 · experimentelle Beta**
+**Offline-KI-Hörbuchreader für Android · 0.7.2 · experimentelle Beta**
 
 LESEWERK liest Bücher und Dokumente mit lokalen neuronalen Stimmen vor. Ziel ist eine natürliche, verständliche Hörbuchlesung ohne Cloud, Konto oder Abonnement.
 
 [**APK herunterladen / Download**](https://github.com/MoorPoor/Lesewerk/releases) · [Fehler melden](https://github.com/MoorPoor/Lesewerk/issues) · [Versionsverlauf](CHANGELOG.md)
 
-Öffentliche APKs erscheinen dort nach Freigabe. Bis dahin steht möglicherweise noch kein Download zur Verfügung.
+Die Releases enthalten signierte APKs, sobald die jeweilige Version zur Veröffentlichung freigegeben ist.
 
 ## Funktionen
 
@@ -46,4 +46,4 @@ LESEWERK is an experimental offline audiobook reader for Android (Android 8+, AR
 
 ## Lizenz / License
 
-LESEWERK source: [GNU GPL v3](LICENSE). Pocket TTS by Kyutai, ONNX export by Duf-1, reference voice Jürgen (CC BY 4.0 as documented by the model provider); Qwen3 by Qwen, GGUF by Unsloth. See [model licenses](MODEL_LICENSES.md) and [third-party components](THIRD_PARTY_LICENSES.md). The binary release review is not yet complete.
+LESEWERK source: [GNU GPL v3](LICENSE). Pocket TTS by Kyutai, ONNX export by Duf-1, reference voice Jürgen (CC BY 4.0 as documented by the model provider); Qwen3 by Qwen, GGUF by Unsloth. See [model licenses](MODEL_LICENSES.md) and [third-party components](THIRD_PARTY_LICENSES.md). Third-party libraries and downloadable models retain their respective licenses. The distribution includes available license texts and source references. Some precompiled native dependencies have incomplete provenance documentation; see [release review](RELEASE_REVIEW.md). This notice does not replace applicable license obligations. Please report missing attribution via Issues.
