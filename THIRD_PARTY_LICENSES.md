@@ -36,3 +36,7 @@ The APK includes the Apache-2.0 license and Java-dependencies.txt attribution, p
 
 ## Geräuschbibliothek
 Die Ogg-Testgeräusche sind eigens prozedural erzeugt (keine externen Samples). Erzeugungsskript: `scripts/generate_sounds.py`; mit dem Projekt unter GPLv3 bereitgestellt.
+
+
+## Experimental HD
+PocketTTS.cpp (MIT, VolgaGerm) and JNI bridge (MIT, Pocket TTS Android Engine contributors), sources supplied in the uploaded upstream snapshot; notices in `app/src/main/cpp/pocket`. ONNX Runtime 1.20.0 (MIT), SentencePiece v0.2.1 (Apache-2.0), dr_libs pinned commit (MIT-0/public-domain choice): build script collects upstream notices. Native dependency and redistribution review remains open for this additional engine.

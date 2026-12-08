@@ -1,3 +1,10 @@
+# 0.8.0 – experimentelle 24L-Engine
+
+- Optionale HD (INT8) und STUDIO (FP32) Modellpakete; STANDARD unverändert verfügbar.
+- Separate native PocketTTS.cpp-Engine mit umbenannter ONNX Runtime 1.20.0.
+- Automatischer Modellpaket-Download, vorhandene Referenzstimmen, RTF-Hörprobe.
+- Android-Build und Laufzeit noch nicht validiert; zunächst CI-Artefakt testen.
+
 ## 0.7.9
 
 - Automatische inkrementelle Qwen-Regie für kommende, noch nicht vorberechnete Abschnitte bei ausreichendem Wiedergabepuffer oder erlaubter Pausenvorbereitung.

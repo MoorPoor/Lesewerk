@@ -7,17 +7,19 @@ import org.apache.commons.compress.archivers.tar.*;
 import org.apache.commons.compress.compressors.bzip2.*;
 
 final class LocalModels {
- static final String[] IDS={"pocket-german-int8"};
- static final String[] LABELS={"Pocket TTS · Jürgen · Deutsch INT8 (Beta)"};
+ static final String[] IDS={"pocket-german-int8","pocket-german-24l-int8","pocket-german-24l-fp32"};
+ static final String[] LABELS={"STANDARD · Pocket TTS INT8","HD · 24L INT8 (experimentell)","STUDIO · 24L FP32 (experimentell)"};
+ static boolean hd(String id){return id.equals(IDS[1])||id.equals(IDS[2]);}
+ static String precision(String id){return id.equals(IDS[1])?"int8":"fp32";}
  static String archive(String id){return id;}
  final Context context; String referenceBook=""; String activeReference=""; final File root; final File custom; private OfflineTts tts; private String active="";
  LocalModels(Context c){context=c;root=new File(c.getFilesDir(),"models");root.mkdirs();custom=new File(c.getFilesDir(),"custom-voice.wav");}
  File dir(String id){return new File(root,archive(id));}
  boolean installed(String id){File d=dir(id);return new File(d,".complete").isFile()&&valid(d,id);}
- static boolean valid(File d,String id){if(!id.equals("pocket-german-int8"))return false;for(String n:new String[]{"lm_main.int8.onnx","lm_flow.int8.onnx","encoder.onnx","decoder.onnx","text_conditioner.onnx","vocab.json","token_scores.json","voices/juergen.wav"})if(!new File(d,n).isFile())return false;return true;}
+ static boolean valid(File d,String id){if(hd(id))return HdPacks.valid(d,precision(id));if(!id.equals("pocket-german-int8"))return false;for(String n:new String[]{"lm_main.int8.onnx","lm_flow.int8.onnx","encoder.onnx","decoder.onnx","text_conditioner.onnx","vocab.json","token_scores.json","voices/juergen.wav"})if(!new File(d,n).isFile())return false;return true;}
  interface Progress {void update(String s);}
  void download(String id,Progress p)throws Exception{
-  if(installed(id))return; File staging=new File(root,"staging-"+id);erase(staging);staging.mkdirs();
+  if(installed(id))return; if(hd(id)){HdPacks.download(root,dir(id),precision(id),p);return;} File staging=new File(root,"staging-"+id);erase(staging);staging.mkdirs();
   File archive=new File(staging,"model.tar.bz2");
   try { HttpURLConnection c=(HttpURLConnection)new URL("https://huggingface.co/Duf-1/pocket-tts-sherpa-onnx/resolve/main/pocket-german-int8.tar.bz2").openConnection();c.setConnectTimeout(20000);c.setReadTimeout(30000);
    try {if(c.getResponseCode()!=200)throw new IOException("HTTP "+c.getResponseCode());long total=c.getContentLengthLong(),n=0;try(InputStream in=c.getInputStream();OutputStream out=new FileOutputStream(archive)){byte[] b=new byte[65536];int k;long last=0;while((k=in.read(b))!=-1){n+=k;if(n>500L*1024*1024)throw new IOException("Download zu groß");out.write(b,0,k);if(n-last>1024*1024){last=n;p.update(total>0?"Download: "+(100*n/total)+" %":"Download: "+(n/1048576)+" MB");}}if(total>0&&n!=total)throw new IOException("Download unvollständig");}}finally{c.disconnect();}
@@ -26,6 +28,7 @@ final class LocalModels {
   }finally{erase(staging);}
  }
  static File findModel(File d,String id){if(valid(d,id))return d;File[] fs=d.listFiles();if(fs!=null)for(File f:fs)if(f.isDirectory()){File hit=findModel(f,id);if(hit!=null)return hit;}return null;}
+ private NativePocketTts hdEngine; private int activeSteps;
  private float[] reference; private int referenceRate; private int threads=4,activeThreads=0,steps=2;
  void setThreads(int n){threads=n;}
  void setSteps(int n){steps=n==1||n==2||n==5?n:2;}
@@ -34,6 +37,7 @@ final class LocalModels {
  }
  void synthesize(String id,String text,float rate,File out,int sentence,int clause,int direction,int mood)throws Exception{
   if(!installed(id))throw new IOException("Modell fehlt");
+  if(hd(id)){synthesizeHd(id,text,out,sentence,clause,direction,mood);return;}
   File ref=ReadyVoices.reference(context,referenceBook); String refKey=ref.getPath()+"|"+ref.lastModified()+"|"+ref.length();
   if(!id.equals(active)||tts==null||threads!=activeThreads||!refKey.equals(activeReference)){release();File d=dir(id);OfflineTtsPocketModelConfig p=new OfflineTtsPocketModelConfig();
   p.setVoiceEmbeddingCacheCapacity(8);p.setLmMain(new File(d,"lm_main.int8.onnx").getPath());p.setLmFlow(new File(d,"lm_flow.int8.onnx").getPath());p.setEncoder(new File(d,"encoder.onnx").getPath());p.setDecoder(new File(d,"decoder.onnx").getPath());p.setTextConditioner(new File(d,"text_conditioner.onnx").getPath());p.setVocabJson(new File(d,"vocab.json").getPath());p.setTokenScoresJson(new File(d,"token_scores.json").getPath());
@@ -46,7 +50,13 @@ final class LocalModels {
   try {for(int i=0;i<parts.size();i++){SpeechPacing.Part part=parts.get(i);g.setSpeed(mood<0?ReadingDirection.speed(part.text,1f,direction):DirectorRuntime.speed(mood,1f,direction));GeneratedAudio audio=tts.generateWithConfig(part.text,g);float[] samples=audio.getSamples();if(samples.length==0)throw new IOException("Leere Audioausgabe");if(wav==null)wav=new SpeechPacing.Wav(out,audio.getSampleRate());if(wav.rate!=audio.getSampleRate())throw new IOException("Abweichende Abtastrate");wav.samples(samples);if(i+1<parts.size())wav.silence(mood<0?ReadingDirection.pause(part.text,part.pause,direction):DirectorRuntime.pause(mood,part.pause,direction));}}finally{if(wav!=null)wav.close();}
 
  }
- void release(){if(tts!=null){tts.release();tts=null;}active="";}
+ void synthesizeHd(String id,String text,File out,int sentence,int clause,int direction,int mood)throws Exception{
+  File d=dir(id),voices=new File(d,"voices");voices.mkdirs();File ref=ReadyVoices.reference(context,referenceBook);if(!ref.isFile())ref=new File(dir(IDS[0]),"voices/juergen.wav");if(!ref.isFile())throw new IOException("Bitte zuerst STANDARD oder eine Erzählerstimme installieren");
+  if(hdEngine==null||!id.equals(active)||threads!=activeThreads||steps!=activeSteps){release();hdEngine=new NativePocketTts(new File(d,"models").getPath(),voices.getPath(),precision(id),steps,threads);active=id;activeThreads=threads;activeSteps=steps;}
+  java.util.List<SpeechPacing.Part> parts=sentence<0?SpeechPacing.grouped(GermanSpeech.normalize(text),-sentence-1,clause,160):SpeechPacing.parts(GermanSpeech.normalize(text),sentence,clause);
+  final String voicePath=ref.getAbsolutePath();try(SpeechPacing.Wav wav=new SpeechPacing.Wav(out,24000)){if(parts.isEmpty()||!GermanSpeech.normalize(text).matches("(?s).*\\p{L}.*")){wav.silence(150);return;}for(int i=0;i<parts.size();i++){SpeechPacing.Part part=parts.get(i);long before=wav.count;java.util.ArrayList<float[]> chunks=new java.util.ArrayList<>();boolean ok=hdEngine.synthesize(part.text,voicePath,a->{chunks.add(a);return true;});if(!ok)throw new IOException("24L-Synthese fehlgeschlagen");int n=0;for(float[] a:chunks)n+=a.length;float[] all=new float[n];int offset=0;for(float[] a:chunks){System.arraycopy(a,0,all,offset,a.length);offset+=a.length;}wav.samples(all);if(wav.count==before)throw new IOException("Leere 24L-Ausgabe");if(i+1<parts.size())wav.silence(mood<0?ReadingDirection.pause(part.text,part.pause,direction):DirectorRuntime.pause(mood,part.pause,direction));}}
+ }
+ void release(){if(hdEngine!=null){hdEngine.close();hdEngine=null;}if(tts!=null){tts.release();tts=null;}active="";}
  void delete(String id){if(id.equals(active))release();erase(dir(id));}
  static void erase(File f){File[] children=f.listFiles();if(children!=null)for(File c:children)erase(c);f.delete();}
 }

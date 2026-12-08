@@ -19,3 +19,5 @@ Regiepläne und archivierte WAV-Stimmreferenzen werden lokal im privaten App-Spe
 Eigene Geräuschdateien werden lokal im privaten App-Speicher gespeichert. Die Funktion zum Teilen der Generierungsprompts öffnet den Android-Teiledialog; es werden nur vorgefertigte englische Prompts, kein Buchtext, übergeben. Der optionale Desktop-Generator lädt separat Modellgewichte herunter.
 
 Fertige Stimmreferenzen werden auf Wunsch direkt von Hugging Face heruntergeladen und lokal gespeichert. Beim Download wird kein Buchtext übertragen. Die Stimmreferenz und die Auswahl pro Buch bleiben lokal. Geräuschwiedergabe und Klangimport sind in 0.7.8 in der normalen Bedienung deaktiviert.
+
+Optional 24L model downloads contact GitHub release servers; synthesis itself is local.

@@ -33,3 +33,7 @@ Quelle: https://huggingface.co/kyutai/tts-voices (Modellkarte und dateispezifisc
 - Alba MacKenna, voice acted recordings: `alba-mackenna/casual.wav`, `a-moment-by.wav`, `announcer.wav`; CC BY 4.0 laut Sammlung. https://creativecommons.org/licenses/by/4.0/
 - Estelle (`unmute-prod-website/developpeuse-3.wav`) und Fabien (`unmute-prod-website/fabieng-enhanced-v2.wav`): Kyutai, CC0 laut Pocket-ONNX-Modellkarte. https://creativecommons.org/publicdomain/zero/1.0/
 - LESEWERK nutzt die Referenzen zur lokalen Sprachkonditionierung; maximal 20 Sekunden der Aufnahme werden verwendet. Die Qualität der deutschen Aussprache ist experimentell.
+
+
+## Experimental 24L
+Optional German 24L INT8/FP32 packs downloaded from PocketTTS-Android-Engine release v0.5.5. Exact archive contents, checksum and model-specific license review pending; do not redistribute these model packs until verified.

@@ -18,3 +18,7 @@ Publication: after testing the signed APK and checking repository history for se
 
 ### Optionaler Audio-KI-Generator auf Linux
 Stable Audio Open Small ist ein separat bezogenes Modell unter der Stability AI Community License, nicht Bestandteil der APK. Zugang und Bedingungen unter https://huggingface.co/stabilityai/stable-audio-open-small prüfen und akzeptieren. In einer eigenen Python-Umgebung `stable-audio-tools`, kompatible PyTorch/CUDA-Pakete und `huggingface_hub` gemäß Upstream-Anleitung installieren und `hf auth login` ausführen. Dann `python scripts/generate_sounds.py --cue whale --out generated-sounds` (oder `--cue all`). Die WAV-Datei auf Android übertragen und dem passenden Geräusch zuordnen. Das Hilfsskript ist experimentell und die Modellinferenz wurde hier nicht ausgeführt. Android-Integration erfordert gesonderte konvertierte Modellteile und native Laufzeit; siehe https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/run-stable-audio-with-executorch/.
+
+
+## Experimental 24L integration
+Run `bash scripts/prepare_hd.sh` (requires patchelf, curl, unzip) before native build. ORT 1.20.0 is separately named and dynamically loaded using its own API table; Sherpa remains unchanged. This is not process isolation. Native build, device stability, 16 KiB page compatibility and model quality must be validated before public release. The upstream model archives are fetched at runtime from release v0.5.5; their exact hashes and license contents have not yet been verified. No model weights are distributed in this source ZIP.
