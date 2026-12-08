@@ -1,6 +1,3 @@
-
-    
-  
 name: Android APK
 on:
   push:
@@ -129,4 +126,18 @@ jobs:
           python3 scripts/collect_notices.py release-review/notices app/libs/sherpa-onnx-2.0.1.aar Lesewerk.apk
       - uses: actions/upload-artifact@v4
         with:
+          name: Lesewerk-Release-Review
+          path: release-review/
+          if-no-files-found: error
+      - name: Publish signed release
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && inputs.publish_acknowledged && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)
+          test -n "$VERSION"
+          set -euo pipefail
+          grep -Fx "Binary match: True" release-review/notices/ONNX-binary-provenance.txt
+          tar -czf Lesewerk-release-review.tar.gz release-review
+          gh release create "v$VERSION" Lesewerk.apk Lesewerk-release-review.tar.gz --target "$GITHUB_SHA" --title "LESEWERK $VERSION" --notes-file CHANGELOG.md
 
