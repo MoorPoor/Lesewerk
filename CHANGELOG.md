@@ -1,3 +1,10 @@
+## 0.8.7 (experimental)
+
+- HD/STUDIO: bound final decoder queue drain and decode one latent frame at a time to investigate reported severe audio distortion. May be slower.
+- Use one LSD step and at most three threads for HD; retain STANDARD settings.
+- Separate HD audio and voice caches from previous versions; existing downloads and STANDARD cache remain usable.
+- Android build and listening test pending. See upstream PocketTTS.cpp issues #10 and #13.
+
 ## 0.8.6 (experimental)
 
 - Permit only the expected ELF BASE version name change when it shares DT_SONAME; reject any other version change with a detailed diff.

@@ -2143,7 +2143,8 @@ void PocketTTS::stream(const std::string& text, const Tensor& voice, StreamCallb
                 cv.wait(lock, [&]{ return (int)queue.size() >= want || gen_done || aborted; });
                 if (aborted) break;
                 
-                int take = gen_done ? (int)queue.size() : std::min((int)queue.size(), want);
+                // Keep the final drain bounded too: large decoder windows can corrupt audio.
+                int take = std::min((int)queue.size(), want);
                 for (int i = 0; i < take; ++i) {
                     batch.push_back(std::move(queue.front()));
                     queue.pop_front();
@@ -2671,6 +2672,9 @@ void* ptt_create(const char* models_dir, const char* voices_dir,
         cfg.temperature = temperature;
         cfg.lsd_steps = lsd_steps;
         cfg.num_threads = num_threads;
+        // LESEWERK HD quality-first: one latent frame per Mimi invocation.
+        cfg.first_chunk_frames = 1;
+        cfg.max_chunk_frames = 1;
         cfg.sentence_pause_ms = std::clamp(sentence_pause_ms, 0, 2000);
         cfg.max_text_tokens = std::clamp(max_text_tokens, 10, 200);
         return new pocket_tts::PocketTTS(cfg);
