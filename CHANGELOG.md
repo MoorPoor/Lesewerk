@@ -1,3 +1,8 @@
+## 0.9.0
+- Kapitelpause (3,5 s), globale Standardstimme, kompakte Einstellungen.
+- Lokale Aussprachekorrekturen für ausgewählte englische Namen.
+- Regulärer signierter Release ohne experimentelle HD-Laufzeit.
+
 ## 0.8.9 (experimental)
 
 - STANDARD recommended; model parameters for temperature and EOS tail.

@@ -1,8 +1,8 @@
 # LESEWERK
 
-**Offline-KI-Hörbuchreader für Android · 0.8.9 · experimentelle Beta**
+**Offline-KI-Hörbuchreader für Android · 0.9.0 · Beta**
 
-Neu / New: optional German 24-layer INT8 (HD) and FP32 (STUDIO) models. Experimental, not yet validated on device. STANDARD remains available.
+Neu / New: Aufgeräumte Einstellungen, Kapitelpause, Standardstimme und erste Aussprachekorrekturen. Die experimentellen 24L-Modelle sind in dieser regulären Version nicht verfügbar. / Simplified settings, chapter pause, default voice and initial pronunciation corrections. Experimental 24-layer models are not available in this release.
 
 LESEWERK liest Bücher und Dokumente mit lokalen neuronalen Stimmen vor. Ziel ist eine natürliche, verständliche Hörbuchlesung ohne Cloud, Konto oder Abonnement.
 
@@ -17,7 +17,7 @@ Die Releases enthalten signierte APKs, sobald die jeweilige Version zur Veröffe
 
 - PDF mit Textschicht, DRM-freies EPUB und TXT.
 - Deutsche Pocket-TTS-Stimme Jürgen (INT8, ca. 120 MB Download), direkt in der App installierbar; alternativ Android-TTS.
-- Fünf zusätzliche fertige Stimmreferenzen (Alba in drei Varianten, Estelle, Fabien), direkt aus der App ladbar. Experimentelle deutsche Aussprache mit dem bestehenden Pocket-TTS-Modell. Auswahl pro Buch.
+- Fünf zusätzliche fertige Stimmreferenzen (Alba in drei Varianten, Estelle, Fabien), direkt aus der App ladbar. Experimentelle deutsche Aussprache mit dem bestehenden Pocket-TTS-Modell. Auswahl pro Buch; die zuletzt gewählte Stimme wird Standard für neue Bücher.
 - Ein gemeinsamer Pausenregler mit einklappbaren Detailreglern; Tempo, Lautstärke und Sprachqualität. Häufige deutsche Abkürzungen werden vor dem Vorlesen ausgeschrieben.
 - Experimentelle lokale Regie mit Qwen3 0.6B (optional, ca. 397 MB); regelbasierte Alternative. Automatische Regie-Voranalyse bei ausreichendem Audiopuffer bzw. erlaubter Vorbereitung in Pause; manuelle Analyse weiterhin möglich.
 - Bibliothek, automatische Hörposition pro Buch, manuelle Lesezeichen und Kapitelübersicht.
@@ -29,11 +29,11 @@ Die Releases enthalten signierte APKs, sobald die jeweilige Version zur Veröffe
 
 Android 8 oder neuer, ARM64. Lade `Lesewerk.apk` aus den Releases, öffne die Datei und bestätige gegebenenfalls die Installation aus dieser Quelle. Updates müssen dieselbe Signatur besitzen.
 
-Öffne ein Buch, wähle unter Einstellungen → Lesestimme Pocket TTS und lade die Stimme herunter. Teste die Hörprobe und drücke Lesen. Nach dem Download funktioniert die integrierte Stimme offline. Unter Inhalt kannst du Kapitel auswählen oder vorberechnen. Bereits früher importierte EPUBs einmal erneut öffnen, um das Inhaltsverzeichnis zu übernehmen. Die Hörposition wird abschnittsgenau gespeichert.
+Öffne ein Buch, wähle unter Einstellungen → Lesen → Sprach-Engine Pocket TTS und lade die Stimme herunter. Teste die Hörprobe und drücke Lesen. Nach dem Download funktioniert die integrierte Stimme offline. Unter Inhalt kannst du Kapitel auswählen oder vorberechnen. Bereits früher importierte EPUBs einmal erneut öffnen, um das Inhaltsverzeichnis zu übernehmen. Die Hörposition wird abschnittsgenau gespeichert.
 
 ## Inszenierung (experimentell)
 
-Unter Inhalt → Regieplan vorbereiten / ansehen kann Qwen das aktuelle Kapitel oder das ganze Buch abschnittsweise analysieren. Die Analyse läuft getrennt von der Wiedergabe, lässt sich abbrechen und fortsetzen. Fertige Abschnitte werden bei aktivierter Qwen-Regie wiederverwendet, auch bei einem RTF über 0,9. Die Analyse kann bei langen Büchern erheblich dauern. Sie bewertet fünf Stimmungen anhand kurzer Textausschnitte; keine vollständige Handlungs- oder Charakteranalyse. Geräuschplanung bleibt intern erhalten, die Wiedergabe synthetischer Testgeräusche ist deaktiviert.
+Unter Inhalt → Regieplan vorbereiten / ansehen kann Qwen das aktuelle Kapitel oder das ganze Buch abschnittsweise analysieren. Die Analyse läuft getrennt von der Wiedergabe, lässt sich abbrechen und fortsetzen. Fertige Abschnitte werden bei aktivierter Qwen-Regie wiederverwendet, auch bei einem RTF über 0,9. Die Analyse kann bei langen Büchern erheblich dauern. Sie bewertet acht Stimmungen anhand kurzer Textausschnitte; keine vollständige Handlungs- oder Charakteranalyse. Geräuschplanung bleibt intern erhalten, die Wiedergabe synthetischer Testgeräusche ist deaktiviert.
 
 Unter Einstellungen → Lesestimme → Erzähler kannst du eine fertige Stimme auswählen. Fehlende Referenzen werden automatisch heruntergeladen. Mit der Hörprobe vergleichst du die Stimmen anhand desselben Textes. Bereits importierte eigene Referenzen bleiben gespeichert.
 
@@ -70,3 +70,6 @@ Der Klangdialog im Player verändert die Wiedergabe ohne neue Synthese. Androids
 
 ### Dramaturgie / 0.8.9
 STANDARD empfohlen. Acht Regie-Stimmungen, Temperatur und Satzendennachlauf über Modellparameter, Stimm-Ausdruck unter Regie. Alte Regiepläne werden neu aufgebaut. HD/STUDIO bleiben experimentell. Android-Test ausstehend.
+
+### Kapitelpause und Aussprache / Chapter pause and pronunciation
+Die Kapitelpause beträgt standardmäßig 3,5 Sekunden und lässt sich unter den erweiterten Pauseneinstellungen ändern. Ein kleines festes Aussprachelexikon korrigiert ausgewählte englische Orts- und Personennamen im Synthesetext. Unbekannte Namen werden noch nicht automatisch erkannt. / The default 3.5-second chapter pause is adjustable. A small fixed dictionary adjusts selected English proper names in synthesized speech only; automatic detection is not yet available.

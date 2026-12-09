@@ -16,3 +16,6 @@ CI verifies the supplier archive against the hash from Sherpa's ARM64 shared-lib
 
 ## Publication decision
 The Java dependency attribution and upstream PDFBox, Kotlin and coroutines notices are supplemented by CI. The ONNX supplier binary match was confirmed in the previous 0.7.2 review. Exact native source provenance and completeness of statutory notices remain uncertain. The acknowledgement is not a legal clearance. The release includes the review bundle and the source tag.
+
+## 0.9.0
+The regular build excludes the experimental HD native runtime and its additional ONNX library. CI checks the APK entries. Experimental source is retained for future development. The existing manual release acknowledgement and standard runtime provenance checks still apply; a successful CI build and same-certificate device update are required before publication.
