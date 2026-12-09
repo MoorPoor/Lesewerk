@@ -2660,7 +2660,7 @@ const char* ptt_last_init_error() { return ptt_init_error.c_str(); }
 void* ptt_create(const char* models_dir, const char* voices_dir,
                  const char* tokenizer_path, const char* precision,
                  float temperature, int lsd_steps, int num_threads,
-                 int sentence_pause_ms, int max_text_tokens) {
+                 int sentence_pause_ms, int max_text_tokens, int eos_tail) {
     try {
         ptt_init_error.clear();
         init_hd_ort();
@@ -2671,6 +2671,7 @@ void* ptt_create(const char* models_dir, const char* voices_dir,
         if (precision) cfg.precision = precision;
         cfg.temperature = temperature;
         cfg.lsd_steps = lsd_steps;
+        cfg.eos_extra_frames = std::clamp(eos_tail, 0, 12);
         cfg.num_threads = num_threads;
         // LESEWERK HD quality-first: one latent frame per Mimi invocation.
         cfg.first_chunk_frames = 1;

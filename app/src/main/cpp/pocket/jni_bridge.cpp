@@ -6,7 +6,7 @@
 
 extern "C" {
 const char* ptt_last_init_error();
-void* ptt_create(const char*, const char*, const char*, const char*, float, int, int, int, int);
+void* ptt_create(const char*, const char*, const char*, const char*, float, int, int, int, int, int);
 void ptt_destroy(void*);
 void* ptt_stream_start(void*, const char*, const char*);
 int ptt_stream_read(void*, float**, int*);
@@ -27,7 +27,7 @@ extern "C" JNIEXPORT jlong JNICALL
 Java_de_lesewerk_reader_NativePocketTts_nativeCreate(
         JNIEnv* env, jobject, jstring models, jstring voices, jstring precision,
         jfloat temperature, jint lsd_steps, jint threads, jint sentence_pause_ms,
-        jint max_text_tokens) {
+        jint max_text_tokens, jint eos_tail) {
     const char* model_path = env->GetStringUTFChars(models, nullptr);
     const char* voice_path = env->GetStringUTFChars(voices, nullptr);
     const char* precision_value = env->GetStringUTFChars(precision, nullptr);
@@ -37,7 +37,7 @@ Java_de_lesewerk_reader_NativePocketTts_nativeCreate(
     // absolute tokenizer path explicitly.
     const std::string tokenizer_path = std::string(model_path) + "/tokenizer.model";
     engine->tts = ptt_create(model_path, voice_path, tokenizer_path.c_str(), precision_value,
-                             temperature, lsd_steps, threads, sentence_pause_ms, max_text_tokens);
+                             temperature, lsd_steps, threads, sentence_pause_ms, max_text_tokens, eos_tail);
     env->ReleaseStringUTFChars(models, model_path);
     env->ReleaseStringUTFChars(voices, voice_path);
     env->ReleaseStringUTFChars(precision, precision_value);

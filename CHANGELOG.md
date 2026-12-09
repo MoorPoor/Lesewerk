@@ -1,3 +1,9 @@
+## 0.8.8 (experimental)
+
+- Live playback EQ with Android device bands and bass attenuation (not a true high-pass).
+- Separate HD/STUDIO temperature, steps, threads and EOS tail; cache keyed by settings.
+- STANDARD unchanged. HD INT8 distortion unresolved.
+
 ## 0.8.7 (experimental)
 
 - HD/STUDIO: bound final decoder queue drain and decode one latent frame at a time to investigate reported severe audio distortion. May be slower.
