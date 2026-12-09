@@ -1,3 +1,9 @@
+## 0.9.4
+- Compact expandable three-colour status strip, clearer setup header and direct voice/ tone settings.
+- Two-control tone UI with optional device frequency bands; low-frequency attenuation remains an approximation.
+- Conservative automatic pronunciation filter and experimental combined direction/lexicon request.
+- Automatic signed releases on push when repository variable LESEWERK_AUTO_RELEASE is explicitly set to true; manual approval path remains.
+
 ## 0.9.3
 - Automatic pronunciation analysis during playback on battery, independent of chapter audio preparation.
 - One excerpt per task, persistent per-section markers, cooldown and audio-buffer/thermal/battery guards.

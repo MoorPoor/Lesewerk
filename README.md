@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Hörbuchreader für Android · 0.9.3 · Beta**
+**Offline-KI-Hörbuchreader für Android · 0.9.4 · Beta**
 
 Neu / New: Aufgeräumte Einstellungen, Kapitelpause, Standardstimme und erste Aussprachekorrekturen. Die experimentellen 24L-Modelle sind in dieser regulären Version nicht verfügbar. / Simplified settings, chapter pause, default voice and initial pronunciation corrections. Experimental 24-layer models are not available in this release.
 

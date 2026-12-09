@@ -1,0 +1,1 @@
+package de.lesewerk.reader; class GuardTest {public static void main(String[] args){if(LexiconGuard.accept("Meere","Mee Er")||!LexiconGuard.accept("Nantucket","Näntackit"))throw new AssertionError();System.out.println("Guard OK");}}

@@ -22,3 +22,6 @@ Stable Audio Open Small ist ein separat bezogenes Modell unter der Stability AI 
 
 ## Experimental 24L integration
 Run `bash scripts/prepare_hd.sh` (requires Python 3, readelf (binutils), curl, unzip) before native build. ORT 1.20.0 is renamed in place with an equal-length SONAME and checked with readelf; it is separately named and dynamically loaded using its own API table; Sherpa remains unchanged. This is not process isolation. Native build, device stability, 16 KiB page compatibility and model quality must be validated before public release. The upstream model archives are fetched at runtime from release v0.5.5; their exact hashes and license contents have not yet been verified. No model weights are distributed in this source ZIP.
+
+### Automatic release (0.9.4)
+Pushes to main already build signed APK artifacts. To opt in to public automatic releases after reviewing RELEASE_REVIEW.md, set repository Actions variable `LESEWERK_AUTO_RELEASE` to `true`. Existing versions are not republished. Manual publication still requires both confirmations.
