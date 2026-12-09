@@ -8,7 +8,7 @@ import org.apache.commons.compress.compressors.bzip2.*;
 
 final class LocalModels {
  static final String[] IDS={"pocket-german-int8","pocket-german-24l-int8","pocket-german-24l-fp32"};
- static final String[] LABELS={"STANDARD · Pocket TTS INT8","HD · 24L INT8 (experimentell)","STUDIO · 24L FP32 (experimentell)"};
+ static final String[] LABELS={"STANDARD · Pocket TTS INT8 (empfohlen)","HD · 24L INT8 (experimentell)","STUDIO · 24L FP32 (experimentell)"};
  static boolean hd(String id){return id.equals(IDS[1])||id.equals(IDS[2]);}
  static String precision(String id){return id.equals(IDS[1])?"int8":"fp32";}
  static String archive(String id){return id;}
@@ -43,11 +43,11 @@ final class LocalModels {
   p.setVoiceEmbeddingCacheCapacity(8);p.setLmMain(new File(d,"lm_main.int8.onnx").getPath());p.setLmFlow(new File(d,"lm_flow.int8.onnx").getPath());p.setEncoder(new File(d,"encoder.onnx").getPath());p.setDecoder(new File(d,"decoder.onnx").getPath());p.setTextConditioner(new File(d,"text_conditioner.onnx").getPath());p.setVocabJson(new File(d,"vocab.json").getPath());p.setTokenScoresJson(new File(d,"token_scores.json").getPath());
   WavReference w=WavReference.read(ref.isFile()?ref:new File(d,"voices/juergen.wav"));reference=ref.getParentFile().getName().equals("ready-voices")?java.util.Arrays.copyOf(w.samples,Math.min(w.samples.length,w.rate*20)):w.samples;referenceRate=w.rate;activeReference=refKey;
   OfflineTtsModelConfig m=new OfflineTtsModelConfig();m.setPocket(p);m.setNumThreads(threads);OfflineTtsConfig cfg=new OfflineTtsConfig();cfg.setModel(m);tts=new OfflineTts(null,cfg);active=id;activeThreads=threads;}
-  GenerationConfig g=new GenerationConfig();g.setReferenceAudio(reference);g.setReferenceSampleRate(referenceRate);g.setSpeed(1f);g.setNumSteps(steps);
+  GenerationConfig g=new GenerationConfig();g.setReferenceAudio(reference);g.setReferenceSampleRate(referenceRate);g.setSpeed(1f);g.setNumSteps(steps);android.content.SharedPreferences settings=context.getSharedPreferences("reader",0);int temp=settings.getInt("stdTemp",30),tail=settings.getInt("stdTail",3),expression=settings.getInt("stdExpression",50);java.util.Map<String,String> extra=new java.util.HashMap<>();extra.put("temperature",Float.toString(DramaticStyle.temperature(temp,mood,direction,expression)));extra.put("frames_after_eos",Integer.toString(tail));g.setExtra(extra);
   java.util.List<SpeechPacing.Part> parts=sentence<0?SpeechPacing.grouped(GermanSpeech.normalize(text),-sentence-1,clause,Math.max(65,(direction>0?160:240)-Math.max(0,(-sentence-1)-450)/4)):SpeechPacing.parts(GermanSpeech.normalize(text),sentence,clause);
   if(parts.isEmpty()||!GermanSpeech.normalize(text).matches("(?s).*\\p{L}.*")){try(SpeechPacing.Wav silent=new SpeechPacing.Wav(out,24000)){silent.silence(150);}return;}
   SpeechPacing.Wav wav=null;
-  try {for(int i=0;i<parts.size();i++){SpeechPacing.Part part=parts.get(i);g.setSpeed(mood<0?ReadingDirection.speed(part.text,1f,direction):DirectorRuntime.speed(mood,1f,direction));GeneratedAudio audio=tts.generateWithConfig(part.text,g);float[] samples=audio.getSamples();if(samples.length==0)throw new IOException("Leere Audioausgabe");if(wav==null)wav=new SpeechPacing.Wav(out,audio.getSampleRate());if(wav.rate!=audio.getSampleRate())throw new IOException("Abweichende Abtastrate");wav.samples(samples);if(i+1<parts.size())wav.silence(mood<0?ReadingDirection.pause(part.text,part.pause,direction):DirectorRuntime.pause(mood,part.pause,direction));}}finally{if(wav!=null)wav.close();}
+  try {for(int i=0;i<parts.size();i++){SpeechPacing.Part part=parts.get(i);g.setSpeed(mood<0?ReadingDirection.speed(part.text,1f,direction):DirectorRuntime.speed(mood,1f,direction));GeneratedAudio audio=tts.generateWithConfig(part.text,g);float[] samples=audio.getSamples();if(samples.length==0)throw new IOException("Leere Audioausgabe");if(wav==null)wav=new SpeechPacing.Wav(out,audio.getSampleRate());if(wav.rate!=audio.getSampleRate())throw new IOException("Abweichende Abtastrate");DramaticStyle.gain(samples,audio.getSampleRate(),mood,direction,expression);wav.samples(samples);if(i+1<parts.size())wav.silence(mood<0?ReadingDirection.pause(part.text,part.pause,direction):DirectorRuntime.pause(mood,part.pause,direction));}}finally{if(wav!=null)wav.close();}
 
  }
  void synthesizeHd(String id,String text,File out,int sentence,int clause,int direction,int mood)throws Exception{

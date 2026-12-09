@@ -1,6 +1,6 @@
 # LESEWERK
 
-**Offline-KI-Hörbuchreader für Android · 0.8.8 · experimentelle Beta**
+**Offline-KI-Hörbuchreader für Android · 0.8.9 · experimentelle Beta**
 
 Neu / New: optional German 24-layer INT8 (HD) and FP32 (STUDIO) models. Experimental, not yet validated on device. STANDARD remains available.
 
@@ -67,3 +67,6 @@ Integrated voice playback uses pitch-preserving speed control. Fast mode inserts
 
 ### Klang / Sound (0.8.8)
 Der Klangdialog im Player verändert die Wiedergabe ohne neue Synthese. Androids gerätespezifischer Equalizer bietet Bassabsenkung als Low-Cut-Näherung, Wärme, Klarheit und Brillanz. HD/STUDIO haben getrennte Generierungsparameter. / The player sound dialog applies device-dependent EQ without resynthesis. Bass attenuation approximates a low cut; it is not a dedicated high-pass filter. HD/STUDIO have separate synthesis parameters. HD INT8 distortion is still unresolved.
+
+### Dramaturgie / 0.8.9
+STANDARD empfohlen. Acht Regie-Stimmungen, Temperatur und Satzendennachlauf über Modellparameter, Stimm-Ausdruck unter Regie. Alte Regiepläne werden neu aufgebaut. HD/STUDIO bleiben experimentell. Android-Test ausstehend.

@@ -1,3 +1,10 @@
+## 0.8.9 (experimental)
+
+- STANDARD recommended; model parameters for temperature and EOS tail.
+- Eight director moods, bounded temperature and gain modulation, contextual prompt.
+- Invalidate old STANDARD audio and director plans.
+- Existing EQ and HD engines retained; no workflow changes.
+
 ## 0.8.8 (experimental)
 
 - Live playback EQ with Android device bands and bass attenuation (not a true high-pass).

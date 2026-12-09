@@ -20,7 +20,7 @@ extern "C" JNIEXPORT jint JNICALL Java_de_lesewerk_reader_DirectorRuntime_classi
  int n=llama_tokenize(v,prompt.data(),prompt.size(),tokens.data(),tokens.size(),false,true);int result=-1;
  if(n>0&&n<=512&&llama_decode(ctx,llama_batch_get_one(tokens.data(),n))==0){
   auto *logits=llama_get_logits_ith(ctx,-1);float best=-1e30f;
-  if(logits)for(int i=0;i<5;i++){char digit='0'+i;llama_token t[4];int k=llama_tokenize(v,&digit,1,t,4,false,false);if(k==1&&logits[t[0]]>best){best=logits[t[0]];result=i;}}
+  if(logits)for(int i=0;i<8;i++){char digit='0'+i;llama_token t[4];int k=llama_tokenize(v,&digit,1,t,4,false,false);if(k==1&&logits[t[0]]>best){best=logits[t[0]];result=i;}}
  }
  llama_free(ctx);return result;
 }
