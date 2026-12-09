@@ -139,12 +139,13 @@ jobs:
           path: release-review/
           if-no-files-found: error
       - name: Publish signed release
-        if: github.event_name == 'workflow_dispatch' && inputs.publish && inputs.publish_acknowledged && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish && inputs.publish_acknowledged) || (github.event_name == 'push' && vars.LESEWERK_AUTO_RELEASE == 'true'))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)
           test -n "$VERSION"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "Version already published; artifact available"; exit 0; fi
           if [[ "$VERSION" == 0.8.* ]]; then echo "Experimental 24L build: test signed artifact and complete native/model review before publishing"; exit 1; fi
           set -euo pipefail
           grep -Fx "Binary match: True" release-review/notices/ONNX-binary-provenance.txt
