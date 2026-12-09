@@ -43,15 +43,6 @@ jobs:
           mkdir -p app/libs
           curl -fL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.1/sherpa-onnx-2.0.1.aar -o app/libs/sherpa-onnx-2.0.1.aar
           echo 'a8d09d1d32f3eb8520482c6d3d43fae674681c5b050385967c70a3c2c9bf0ee7  app/libs/sherpa-onnx-2.0.1.aar' | sha256sum -c -
-      - name: Cache HD runtime archive
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/lesewerk-hd
-          key: lesewerk-ort-hd-1.20.0-07a8f71e
-      - name: Experimental HD native dependencies
-        timeout-minutes: 12
-        run: |
-          bash scripts/prepare_hd.sh
       - name: Validate signing key
         env:
           KEY_B64: ${{ secrets.LESEWERK_KEYSTORE_B64 }}
@@ -104,14 +95,6 @@ jobs:
         timeout-minutes: 15
         run: |
           set -euo pipefail
-          H=app/src/main/third_party/onnxruntime/include/onnxruntime/core/session
-          if [ ! -s "$H/onnxruntime_cxx_api.h" ]; then
-            bash scripts/prepare_hd.sh
-          fi
-          for N in onnxruntime_cxx_api.h onnxruntime_c_api.h onnxruntime_cxx_inline.h onnxruntime_float16.h; do
-            test -s "$H/$N"
-          done
-          test -s app/src/main/jniLibs/arm64-v8a/liblese_ort_hd.so
           gradle --no-daemon --stacktrace :app:assembleRelease
       - name: Align and sign APK
         env:
@@ -122,14 +105,11 @@ jobs:
           "$BT/zipalign" -P 16 -f -v 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" sign --ks "$RUNNER_TEMP/lesewerk.p12" --ks-type PKCS12 --ks-key-alias lesewerk --ks-pass env:LESEWERK_KEY_PASSWORD --key-pass env:LESEWERK_KEY_PASSWORD --out Lesewerk.apk "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" verify --verbose --print-certs Lesewerk.apk
-      - name: Verify packaged HD ELF version tables
+      - name: Verify standard-only APK
         run: |
           set -euo pipefail
-          unzip -p Lesewerk.apk lib/arm64-v8a/liblese_ort_hd.so > "$RUNNER_TEMP/hd-packaged.so"
-          readelf -WV app/src/main/jniLibs/arm64-v8a/liblese_ort_hd.so > "$RUNNER_TEMP/hd-source-versions.txt"
-          readelf -WV "$RUNNER_TEMP/hd-packaged.so" > "$RUNNER_TEMP/hd-apk-versions.txt"
-          diff -u "$RUNNER_TEMP/hd-source-versions.txt" "$RUNNER_TEMP/hd-apk-versions.txt"
-          cmp app/src/main/jniLibs/arm64-v8a/liblese_ort_hd.so "$RUNNER_TEMP/hd-packaged.so"
+          unzip -Z1 Lesewerk.apk > "$RUNNER_TEMP/apk-entries.txt"
+          if grep -E "liblese_ort_hd[.]so|liblesewerk_pocket_hd[.]so" "$RUNNER_TEMP/apk-entries.txt"; then exit 1; fi
       - name: Remove temporary key
         if: always()
         run: rm -f "$RUNNER_TEMP/lesewerk.p12" "$RUNNER_TEMP/aligned.apk"
