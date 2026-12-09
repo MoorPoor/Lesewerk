@@ -1,3 +1,9 @@
+## 0.9.1
+- Compact reader with top EQ button; more spacing in settings.
+- Live intensity labels; partial English UI translation with independent language selector.
+- Optional English, French and Spanish Pocket TTS INT8 packs; language-specific fallback voices and previews.
+- Non-German packs bypass German text normalization.
+
 ## 0.9.0
 - Kapitelpause (3,5 s), globale Standardstimme, kompakte Einstellungen.
 - Lokale Aussprachekorrekturen für ausgewählte englische Namen.

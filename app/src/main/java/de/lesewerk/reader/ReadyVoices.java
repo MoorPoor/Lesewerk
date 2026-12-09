@@ -7,6 +7,7 @@ final class ReadyVoices {
  static final String[] IDS={"juergen","alba-casual","alba-moment","alba-announcer","estelle","fabien"};
  static final String[] NAMES={"Jürgen · Standard","Alba · Casual","Alba · A Moment By","Alba · Announcer","Estelle","Fabien"};
  static final String[] PATHS={"","alba-mackenna/casual.wav","alba-mackenna/a-moment-by.wav","alba-mackenna/announcer.wav","unmute-prod-website/developpeuse-3.wav","unmute-prod-website/fabieng-enhanced-v2.wav"};
+ static String name(Context c,String book,String model){int i=index(selected(c,book));return i==0?LocalModels.defaultName(model)+" · Standard":NAMES[i];}
  static int index(String id){for(int i=0;i<IDS.length;i++)if(IDS[i].equals(id))return i;return 0;}
  static File file(Context c,int i){return new File(new File(c.getFilesDir(),"ready-voices"),IDS[i]+".wav");}
  static String selected(Context c,String book){return c.getSharedPreferences("reader",0).getString("readyVoice."+book, c.getSharedPreferences("reader",0).getString("defaultReadyVoice","juergen"));}

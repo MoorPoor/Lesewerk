@@ -37,3 +37,6 @@ Quelle: https://huggingface.co/kyutai/tts-voices (Modellkarte und dateispezifisc
 
 ## Experimental 24L
 Optional German 24L INT8/FP32 packs downloaded from PocketTTS-Android-Engine release v0.5.5. Exact archive contents, checksum and model-specific license review pending; do not redistribute these model packs until verified.
+
+### Additional language packs (0.9.1)
+English, French and Spanish INT8 exports from https://huggingface.co/Duf-1/pocket-tts-sherpa-onnx (CC BY 4.0, same upstream Kyutai attribution as German). Default references: Alba, Estelle, Lola. Downloaded separately, not bundled. See upstream model card for voice attribution and export modifications.

@@ -1,0 +1,2 @@
+package de.lesewerk.reader;
+public class UiTextTest {public static void main(String[] args){if(!UiText.intensity(100).equals("Extrem")||!UiText.intensity(50).equals("Standard")||!UiText.intensity(0).equals("Aus")||!UiText.intensity(85).equals("Stark")||!UiText.translate("Öffnen",true).equals("Open")||!UiText.translate("Öffnen",false).equals("Öffnen"))throw new AssertionError();System.out.println("UI labels OK");}}
