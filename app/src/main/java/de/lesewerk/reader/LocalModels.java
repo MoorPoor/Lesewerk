@@ -45,6 +45,7 @@ final class LocalModels {
  void synthesize(String id,String text,float rate,File out,int sentence,int clause,int direction,int mood)throws Exception{
   if(!installed(id))throw new IOException("Modell fehlt");
   if(hd(id)){synthesizeHd(id,text,out,sentence,clause,direction,mood);return;}
+  if(german(id))text=PronunciationLexicon.apply(context,referenceBook,text);
   File ref=ReadyVoices.reference(context,referenceBook); String refKey=ref.getPath()+"|"+ref.lastModified()+"|"+ref.length();
   if(!id.equals(active)||tts==null||threads!=activeThreads||!refKey.equals(activeReference)){release();File d=dir(id);OfflineTtsPocketModelConfig p=new OfflineTtsPocketModelConfig();
   p.setVoiceEmbeddingCacheCapacity(8);p.setLmMain(new File(d,"lm_main.int8.onnx").getPath());p.setLmFlow(new File(d,"lm_flow.int8.onnx").getPath());p.setEncoder(new File(d,"encoder.onnx").getPath());p.setDecoder(new File(d,"decoder.onnx").getPath());p.setTextConditioner(new File(d,"text_conditioner.onnx").getPath());p.setVocabJson(new File(d,"vocab.json").getPath());p.setTokenScoresJson(new File(d,"token_scores.json").getPath());

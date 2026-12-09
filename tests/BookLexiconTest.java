@@ -1,0 +1,2 @@
+package de.lesewerk.reader;
+public class BookLexiconTest {public static void main(String[] args){var map=PronunciationLexicon.parse("New York = Nju Jork\nYork = Jork\nNantucket = Näntackit\nBad = 42\n");String src="New York, York und Nantucket, Nantucketer.";String out=PronunciationLexicon.replace(src,map);if(!out.equals("Nju Jork, Jork und Näntackit, Nantucketer."))throw new AssertionError(out);if(map.size()!=3||PronunciationLexicon.contains("Nantucketer","Nantucket"))throw new AssertionError();System.out.println("Book lexicon: boundaries, longest match, validation OK");}}

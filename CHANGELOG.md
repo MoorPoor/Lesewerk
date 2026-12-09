@@ -1,3 +1,17 @@
+## 0.9.3
+- Automatic pronunciation analysis during playback on battery, independent of chapter audio preparation.
+- One excerpt per task, persistent per-section markers, cooldown and audio-buffer/thermal/battery guards.
+- Resume scheduling after analysis; no charging-only restriction for lexicon.
+- Android build and device validation pending.
+
+## 0.9.2
+- Compact Buffer / Regie / Lexikon status indicators; separate Klang and Aussprache settings.
+- Two energy modes, live playback loudness enhancement up to +12 dB where supported.
+- Categorized settings with separate screens.
+- Balanced energy mode (chapter lookahead only on charger), reduced live buffer on battery, temperature guard for optional preparation.
+- Editable book pronunciation lexicon and experimental local Qwen suggestions for up to three excerpts, automatically during paused charging preparation; affected-section cache keys on lexicon changes.
+- Full Android build and device validation pending.
+
 ## 0.9.1
 - Compact reader with top EQ button; more spacing in settings.
 - Live intensity labels; partial English UI translation with independent language selector.
