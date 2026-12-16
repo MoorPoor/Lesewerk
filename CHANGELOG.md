@@ -1,3 +1,20 @@
+## 0.9.7
+- Named local reference voices, audio/video import and microphone/system playback capture (Android 10+ for playback).
+- Inline waveform crop, preview and peak normalization. Capture limited to 60 seconds; import to first five minutes.
+- Device validation pending.
+
+## 0.9.6
+- Inline speech engine, reading language, narrator and app language choices; model downloads stay in setup with status feedback.
+- Stepped sliders for CPU threads, synthesis steps, audio buffer, chapter lookahead and cache size.
+- Persistent expanded sections within setup; only the selected settings category is built.
+- Inline director model management; confirmation before deleting cached audio and models.
+- Android build and device validation pending.
+
+## 0.9.5
+- Inline book lexicon, known-name detection, new scan markers and focused candidate extraction.
+- Touch-controlled device-band EQ curve with boost warning colours (visual approximation).
+- Simpler setup and greater header spacing.
+
 ## 0.9.4
 - Compact expandable three-colour status strip, clearer setup header and direct voice/ tone settings.
 - Two-control tone UI with optional device frequency bands; low-frequency attenuation remains an approximation.
